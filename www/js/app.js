@@ -166,7 +166,7 @@ const startStudyGuideApp = () => {
       if (!connected) return;
 
       // TODO: Replace the placeholder manifest and release URLs with the app's public repository.
-      const response = await fetch('https://raw.githubusercontent.com/user/repo/main/www/version.json', {
+      const response = await fetch('https://github.com/dagranova/study-guide-app/blob/main/www/version.json', {
         cache: 'no-store'
       });
       if (!response.ok) throw new Error(`Version check failed: HTTP ${response.status}`);
