@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Settings | Study Guide</title>
+  <script src="js/search-index.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top-app-bar">
+    <button class="icon-btn back-button" type="button" aria-label="Go back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open subject menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <h1 class="app-bar-title">Settings</h1>
+    <nav class="capsule-nav" aria-label="Main navigation">
+      <a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg></a>
+      <button class="capsule-search" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79L20 22l2-2-6.5-6ZM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg></button>
+      <a href="settings.html" aria-label="Settings" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94L14.38 2.8A.49.49 0 0 0 13.9 2h-3.84a.49.49 0 0 0-.48.41l-.36 2.51c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.61.22L2.68 8.44a.49.49 0 0 0 .12.64l2.03 1.58c-.05.31-.08.65-.08.94s.03.63.08.94l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.12.22.37.31.61.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.52c.05.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.52c.59-.24 1.13-.56 1.62-.94l2.39.96c.24.09.49 0 .61-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7Z"/></svg></a>
+    </nav>
+  </header>
+
+  <div class="subject-layout">
+    <aside class="lesson-nav" id="lesson-nav" aria-label="Lessons">
+      <h2>Subjects</h2>
+      <a href="coding.html">Coding</a>
+      <a href="computing.html">Computing</a>
+      <a href="contemporary.html">Contemporary</a>
+      <a href="math.html">Math</a>
+      <a href="purposive.html">Purposive</a>
+      <a href="rizal.html">Rizal</a>
+      <a href="social.html">Social</a>
+      <a href="cwts.html">CWTS</a>
+      <a href="settings.html" class="active" aria-current="page">Settings</a>
+    </aside>
+    <div class="nav-backdrop" hidden></div>
+
+    <main class="subject-main settings-page">
+      <h1>Settings</h1>
+      <p class="settings-intro">Personalize the appearance of your Study Guide.</p>
+
+      <div class="settings-content">
+        <section class="settings-section" aria-labelledby="appearance-title">
+          <h2 id="appearance-title">Appearance</h2>
+          <div class="theme-options">
+            <button class="theme-option" type="button" data-theme="light" aria-pressed="false">Light</button>
+            <button class="theme-option" type="button" data-theme="dark" aria-pressed="false">Dark</button>
+            <button class="theme-option" type="button" data-theme="system" aria-pressed="true">System</button>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="color-theme-title">
+          <h2 id="color-theme-title">Color Theme</h2>
+          <div class="color-options">
+            <button class="color-option" type="button" data-color="default" aria-pressed="true">
+              <span class="color-swatch" style="--swatch:#6750A4"></span>
+              Default Purple
+            </button>
+            <button class="color-option" type="button" data-color="sits" aria-pressed="false">
+              <span class="color-swatch" style="--swatch:#0F2C59"></span>
+              SITS Navy Blue
+            </button>
+            <button class="color-option" type="button" data-color="rizal" aria-pressed="false">
+              <span class="color-swatch" style="--swatch:#2E6B3F"></span>
+              Rizal Green
+            </button>
+            <button class="color-option" type="button" data-color="coding" aria-pressed="false">
+              <span class="color-swatch" style="--swatch:#1976D2"></span>
+              Coding Blue
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="app-info-title">
+          <h2 id="app-info-title">Software Update</h2>
+          <div class="app-info-row"><span>Current version</span><strong data-app-version>1.0</strong></div>
+          <div class="app-info-row"><span>Built for</span><strong>SITS Department</strong></div>
+          <button class="settings-action primary" id="check-for-updates" type="button">Check for Updates</button>
+        </section>
+
+        <section class="settings-section" aria-labelledby="exam-title">
+          <h2 id="exam-title">Exam Countdown</h2>
+          <div class="exam-form">
+            <label for="exam-name">Exam name
+              <input id="exam-name" type="text" maxlength="60" placeholder="Final Exam">
+            </label>
+            <label for="exam-date">Exam date
+              <input id="exam-date" type="date">
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="share-title">
+          <h2 id="share-title">App Data</h2>
+          <div class="settings-actions">
+            <button class="settings-action" id="share-app" type="button">Share App</button>
+            <button class="settings-action danger" id="clear-cache" type="button">Clear Cache</button>
+          </div>
+        </section>
+
+        <section class="settings-section danger-zone" aria-labelledby="danger-zone-title">
+          <h2 id="danger-zone-title">Danger Zone</h2>
+          <p>Reset your streaks and reading progress on this device.</p>
+          <button class="reset-progress-button" id="reset-progress" type="button">Reset Progress</button>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="search-modal" class="app-dialog search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-content">
+      <div class="search-dialog-heading">
+        <h2 id="search-title">Search lessons</h2>
+        <button class="icon-btn search-close" type="button" aria-label="Close search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18.3 5.71-1.42-1.42L12 9.17 7.12 4.29 5.7 5.71 10.59 10.6 5.7 15.47l1.42 1.42L12 12.01l4.88 4.88 1.42-1.42-4.88-4.88 4.88-4.88Z"/></svg>
+        </button>
+      </div>
+      <label class="visually-hidden" for="search-input">Search lessons</label>
+      <input id="search-input" class="search-input" type="search" placeholder="Search lessons" autocomplete="off">
+      <ul id="search-results" class="search-results" aria-live="polite" aria-relevant="additions text"></ul>
+    </div>
+  </dialog>
+</body>
+</html>
