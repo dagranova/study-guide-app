@@ -1,0 +1,21 @@
+{
+  "name": "study_guide",
+  "version": "1.0.0",
+  "description": "Study Guide is a lightweight, browser-based dashboard for organizing study material across seven subjects. The home page provides a quick overview of subjects and lesson progress, while each subject has its own page with lesson navigation and content sections.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/network": "^9.0.2"
+  }
+}

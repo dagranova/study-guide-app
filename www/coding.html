@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding (Java) | Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/search-index.js" defer></script>
+  <script src="js/app.js" defer></script>
+  
+  <!-- Code Block Styling (Kept local to this file for now) -->
+  <style>
+    .code-block {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      line-height: 1.6;
+      box-shadow: var(--shadow-1);
+    }
+    .code-block .keyword { color: #569cd6; }
+    .code-block .type { color: #4ec9b0; }
+    .code-block .string { color: #ce9178; }
+    .code-block .comment { color: #6a9955; font-style: italic; }
+    .code-block .number { color: #b5cea8; }
+    .code-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    code {
+      font-family: 'Roboto Mono', monospace;
+      background-color: var(--surface-container-high);
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-app-bar">
+    <button class="icon-btn back-button" type="button" aria-label="Go back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open subject menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <h1 class="app-bar-title">Coding</h1>
+    <nav class="capsule-nav" aria-label="Main navigation">
+      <a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg></a>
+      <button class="capsule-search" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79L20 22l2-2-6.5-6ZM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg></button>
+      <a href="settings.html" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.94L14.38 2.8A.49.49 0 0 0 13.9 2h-3.84a.49.49 0 0 0-.48.41l-.36 2.51c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.61.22L2.68 8.44a.49.49 0 0 0 .12.64l2.03 1.58c-.05.31-.08.65-.08.94s.03.63.08.94l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.12.22.37.31.61.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.52c.05.24.25.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.52c.59-.24 1.13-.56 1.62-.94l2.39.96c.24.09.49 0 .61-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7Z"/></svg></a>
+    </nav>
+  </header>
+
+  <div class="subject-layout">
+
+    <!-- LESSON NAVIGATION SIDEBAR -->
+    <aside class="lesson-nav" id="lesson-nav" aria-label="Lessons">
+      <h2>Lessons</h2>
+      <a href="#lesson-1">1 · Java Fundamentals</a>
+      <a href="#lesson-2">2 · Control Flow & Loops</a>
+      <a href="#lesson-3">3 · Java I/O Streams</a>
+      <a href="cwts.html">CWTS</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+    <div class="nav-backdrop" hidden></div>
+
+    <main class="subject-main">
+      <section class="subject-hero">
+        <h1>Coding (Java)</h1>
+        <p>From basic syntax to file handling. Learn Java step-by-step with simple explanations, real-world analogies, and your actual class activities.</p>
+      </section>
+
+      <!-- ================= LESSON 1 ================= -->
+      <section class="lesson-section" id="lesson-1">
+        <header class="lesson-head">
+          <span class="lesson-number">Lesson 1</span>
+          <h2>Java Fundamentals</h2>
+          <p class="lesson-intro">Before we build complex programs, we need to understand the basic building blocks. Think of this as learning the alphabet before writing a novel.</p>
+        </header>
+
+        <article class="topic">
+          <h3>The Anatomy of a Java Program</h3>
+          <p>Every Java program needs a specific skeleton to run. If you miss one piece, the program won't start.</p>
+          <ul class="key-points">
+            <li><strong><code>public class Main</code></strong>: The container for your code. The filename must match this name exactly.</li>
+            <li><strong><code>public static void main(String[] args)</code></strong>: The "ignition key." Java always looks for this exact line to start running your program.</li>
+            <li><strong><code>System.out.println()</code> (Sout)</strong>: The "voice" of the program. It prints text to the screen and moves to a new line. (Shortcut: type <code>sout</code> + Tab in most IDEs).</li>
+          </ul>
+          <span class="code-label">Example: Hello World</span>
+          <pre class="code-block"><span class="keyword">public class</span> <span class="type">Main</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        <span class="comment">// This prints text to the console</span>
+        System.out.println(<span class="string">"Hello, World!"</span>); 
+    }
+}</pre>
+        </article>
+
+        <article class="topic">
+          <h3>Variables and Data Types (The Storage Boxes)</h3>
+          <p>Variables are like labeled boxes where you store information. You must tell Java what <em>type</em> of box you are using.</p>
+          <ul class="key-points">
+            <li><strong><code>int</code></strong>: For whole numbers (e.g., <code>int age = 20;</code>). Think of it as a box for counting apples.</li>
+            <li><strong><code>double</code></strong>: For decimals (e.g., <code>double price = 10.50;</code>). Think of it as a box for measuring money or weight.</li>
+            <li><strong><code>String</code></strong>: For text (e.g., <code>String name = "Juan";</code>). Always use double quotes <code>""</code> and a capital 'S'.</li>
+            <li><strong><code>boolean</code></strong>: For true/false conditions (e.g., <code>boolean isPassed = true;</code>). Like a light switch.</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <h3>Operators (The Math and Logic Tools)</h3>
+          <p>These are the tools you use to manipulate the data inside your "boxes".</p>
+          <ul class="key-points">
+            <li><strong>Arithmetic:</strong> <code>+</code> (Add), <code>-</code> (Subtract), <code>*</code> (Multiply), <code>/</code> (Divide), <code>%</code> (Modulo/Remainder - very useful for checking even/odd numbers!).</li>
+            <li><strong>Assignment:</strong> <code>=</code> (Puts a value into a box. <code>int x = 5;</code>).</li>
+            <li><strong>Logical Operators:</strong>
+              <ul>
+                <li><code>&&</code> <strong>(AND)</strong>: Both conditions must be true. (e.g., "You need a username AND a password").</li>
+                <li><code>||</code> <strong>(OR)</strong>: Only one condition needs to be true. (e.g., "You can pay with Cash OR Card").</li>
+                <li><code>!</code> <strong>(NOT)</strong>: Reverses the condition. (e.g., "If it is NOT raining...").</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <h3>Basic Control Flow: If-Else and Switch</h3>
+          <p>Programs need to make decisions. Think of <code>if-else</code> as a fork in the road, and <code>switch</code> as a vending machine menu.</p>
+          <ul class="key-points">
+            <li><strong><code>if / else if / else</code></strong>: Checks a condition. If true, do this. If false, check the next condition. If all fail, do the default <code>else</code> action.</li>
+            <li><strong><code>switch</code></strong>: Best for when you have one variable and many specific, exact values to check (like a menu selection: 1, 2, or 3). It's cleaner than writing 10 <code>else if</code> statements!</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ================= LESSON 2 ================= -->
+      <section class="lesson-section" id="lesson-2">
+        <header class="lesson-head">
+          <span class="lesson-number">Lesson 2</span>
+          <h2>Control Flow & Loops</h2>
+          <div class="lesson-meta">
+            <span class="reporter-chip">Activity 1: Number Analysis</span>
+            <span class="reporter-chip">Activity 2: Guessing Game</span>
+          </div>
+          <p class="lesson-intro">Programs need to make decisions and repeat tasks. Control flow handles the decisions, while loops handle the repetition.</p>
+        </header>
+
+        <article class="topic">
+          <h3>The <code>while</code> Loop (Activity 1: Number Analysis)</h3>
+          <p>A <code>while</code> loop is like a bouncer at a club who checks your ID <em>before</em> letting you in. It keeps running <strong>as long as</strong> the condition is true. Perfect for when you don't know how many times the user will input data.</p>
+          <p><strong>The Logic:</strong> Keep asking for numbers. If the number is 0, stop. Otherwise, add it to the sum and count it.</p>
+          <span class="code-label">Activity 1: Number Analysis System</span>
+          <pre class="code-block"><span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public class</span> <span class="type">NumberAnalysis</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);
+        <span class="keyword">int</span> num, count = <span class="number">0</span>, sum = <span class="number">0</span>;
+        <span class="keyword">int</span> highest = Integer.MIN_VALUE, lowest = Integer.MAX_VALUE;
+        <span class="keyword">int</span> pos = <span class="number">0</span>, neg = <span class="number">0</span>, even = <span class="number">0</span>, odd = <span class="number">0</span>;
+
+        System.out.print(<span class="string">"Enter an integer (0 to stop): "</span>);
+        num = scanner.nextInt();
+
+        <span class="comment">// Loop runs as long as num is NOT 0</span>
+        <span class="keyword">while</span> (num != <span class="number">0</span>) {
+            count++;
+            sum += num;
+            
+            <span class="keyword">if</span> (num > highest) highest = num;
+            <span class="keyword">if</span> (num < lowest) lowest = num;
+            
+            <span class="keyword">if</span> (num > <span class="number">0</span>) pos++; <span class="keyword">else</span> neg++;
+            <span class="keyword">if</span> (num % <span class="number">2</span> == <span class="number">0</span>) even++; <span class="keyword">else</span> odd++;
+
+            System.out.print(<span class="string">"Enter an integer (0 to stop): "</span>);
+            num = scanner.nextInt();
+        }
+
+        <span class="keyword">if</span> (count == <span class="number">0</span>) {
+            System.out.println(<span class="string">"No data was provided."</span>);
+        } <span class="keyword">else</span> {
+            System.out.println(<span class="string">"Count: "</span> + count);
+            System.out.println(<span class="string">"Sum: "</span> + sum);
+            System.out.println(<span class="string">"Average: "</span> + (<span class="keyword">double</span>) sum / count);
+            System.out.println(<span class="string">"Highest: "</span> + highest + <span class="string">" | Lowest: "</span> + lowest);
+            System.out.println(<span class="string">"Positive: "</span> + pos + <span class="string">" | Negative: "</span> + neg);
+            System.out.println(<span class="string">"Even: "</span> + even + <span class="string">" | Odd: "</span> + odd);
+        }
+    }
+}</pre>
+        </article>
+
+        <article class="topic">
+          <h3>The <code>do-while</code> Loop (Activity 2: Guessing Game)</h3>
+          <p>A <code>do-while</code> loop is like a bouncer who lets you in <em>first</em>, and checks your ID <em>after</em>. This means the code inside the loop <strong>always runs at least once</strong>. Perfect for games or menus that must start before checking if the user wants to quit.</p>
+          <span class="code-label">Activity 2: Number Guessing Challenge</span>
+          <pre class="code-block"><span class="keyword">import</span> java.util.Scanner;
+<span class="keyword">import</span> java.util.Random;
+
+<span class="keyword">public class</span> <span class="type">GuessingGame</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);
+        Random random = <span class="keyword">new</span> Random();
+        String playAgain;
+
+        <span class="keyword">do</span> {
+            <span class="keyword">int</span> secretNumber = random.nextInt(<span class="number">100</span>) + <span class="number">1</span>;
+            <span class="keyword">int</span> guess = <span class="number">0</span>;
+            <span class="keyword">int</span> attempts = <span class="number">0</span>;
+
+            System.out.println(<span class="string">"\nI selected a number from 1 to 100."</span>);
+
+            <span class="keyword">while</span> (guess != secretNumber) {
+                System.out.print(<span class="string">"Enter your guess: "</span>);
+                guess = scanner.nextInt();
+                attempts++;
+
+                <span class="keyword">if</span> (guess > secretNumber) System.out.println(<span class="string">"Too high!"</span>);
+                <span class="keyword">else if</span> (guess < secretNumber) System.out.println(<span class="string">"Too low!"</span>);
+            }
+
+            System.out.println(<span class="string">"Correct! Attempts: "</span> + attempts);
+            
+            <span class="comment">// Performance Rating</span>
+            <span class="keyword">if</span> (attempts <= <span class="number">3</span>) System.out.println(<span class="string">"Performance: Excellent"</span>);
+            <span class="keyword">else if</span> (attempts <= <span class="number">6</span>) System.out.println(<span class="string">"Performance: Very Good"</span>);
+            <span class="keyword">else if</span> (attempts <= <span class="number">10</span>) System.out.println(<span class="string">"Performance: Good"</span>);
+            <span class="keyword">else</span> System.out.println(<span class="string">"Performance: Needs Improvement"</span>);
+
+            System.out.print(<span class="string">"Play again? (Y/N): "</span>);
+            playAgain = scanner.next();
+
+        } <span class="keyword">while</span> (playAgain.equalsIgnoreCase(<span class="string">"Y"</span>)); <span class="comment">// Checks condition AFTER running</span>
+        
+        System.out.println(<span class="string">"Thanks for playing!"</span>);
+    }
+}</pre>
+        </article>
+      </section>
+
+      <!-- ================= LESSON 3 ================= -->
+      <section class="lesson-section" id="lesson-3">
+        <header class="lesson-head">
+          <span class="lesson-number">Lesson 3</span>
+          <h2>Java I/O Streams (File Handling)</h2>
+          <div class="lesson-meta">
+            <span class="reporter-chip">Activity 1: Student Info</span>
+            <span class="reporter-chip">Activity 2: Personal Journal</span>
+            <span class="reporter-chip">Activity 3: Grade Management</span>
+          </div>
+          <p class="lesson-intro">Variables disappear when the program closes. File I/O (Input/Output) lets you save data permanently to your computer's hard drive using Streams.</p>
+        </header>
+
+        <article class="topic">
+          <h3>Byte Streams vs. Character Streams</h3>
+          <p>Java has two main ways to read and write files. Think of them as two different types of pipes:</p>
+          <ul class="key-points">
+            <li><strong>Byte Streams (<code>FileInputStream</code> / <code>FileOutputStream</code>):</strong> Reads/writes raw binary data (bytes). Best for images, audio, or simple text. It's the "heavy machinery" of file handling.</li>
+            <li><strong>Character Streams (<code>BufferedReader</code> / <code>BufferedWriter</code>):</strong> Reads/writes text characters. It uses a "buffer" (a temporary memory space) to make reading and writing much faster and more efficient for text files.</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <h3>Byte Streams in Action (Activity 1: Student Info Manager)</h3>
+          <p>Here we use <code>FileOutputStream</code> to save data, and <code>FileInputStream</code> to read it back. Notice how we convert Strings to bytes using <code>.getBytes()</code>.</p>
+          <span class="code-label">Activity 1: Student Information File Manager</span>
+          <pre class="code-block"><span class="keyword">import</span> java.io.*;
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public class</span> <span class="type">StudentFileManager</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);
+        String fileName = <span class="string">"students.txt"</span>;
+
+        System.out.println(<span class="string">"===== STUDENT INFORMATION ====="</span>);
+        System.out.print(<span class="string">"Enter Student ID: "</span>); String id = scanner.nextLine();
+        System.out.print(<span class="string">"Enter Full Name: "</span>); String name = scanner.nextLine();
+        System.out.print(<span class="string">"Enter Course: "</span>); String course = scanner.nextLine();
+        System.out.print(<span class="string">"Enter Year Level: "</span>); String year = scanner.nextLine();
+
+        <span class="keyword">try</span> {
+            <span class="comment">// Writing to file using Byte Stream</span>
+            FileOutputStream fos = <span class="keyword">new</span> FileOutputStream(fileName);
+            String data = <span class="string">"ID: "</span> + id + <span class="string">"\nName: "</span> + name + <span class="string">"\nCourse: "</span> + course + <span class="string">"\nYear: "</span> + year;
+            fos.write(data.getBytes()); <span class="comment">// Convert String to bytes</span>
+            fos.close();
+            System.out.println(<span class="string">"Student information saved successfully!"</span>);
+
+            <span class="comment">// Reading from file using Byte Stream</span>
+            FileInputStream fis = <span class="keyword">new</span> FileInputStream(fileName);
+            <span class="keyword">int</span> content;
+            System.out.println(<span class="string">"\n===== SAVED STUDENT RECORD ====="</span>);
+            <span class="keyword">while</span> ((content = fis.read()) != -<span class="number">1</span>) {
+                System.out.print((<span class="keyword">char</span>) content); <span class="comment">// Convert bytes back to characters</span>
+            }
+            fis.close();
+        } <span class="keyword">catch</span> (IOException e) {
+            System.out.println(<span class="string">"An error occurred: "</span> + e.getMessage());
+        }
+    }
+}</pre>
+        </article>
+
+        <article class="topic">
+          <h3>Character Streams in Action (Activity 2: Personal Journal)</h3>
+          <p>For text-heavy applications like a journal, <code>BufferedWriter</code> and <code>BufferedReader</code> are much better. Notice the <code>true</code> in <code>new FileWriter(fileName, true)</code> — this is the magic switch that <strong>appends</strong> new text instead of overwriting the old file!</p>
+          <span class="code-label">Activity 2: Personal Journal Writing</span>
+          <pre class="code-block"><span class="keyword">import</span> java.io.*;
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public class</span> <span class="type">PersonalJournal</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);
+        String fileName = <span class="string">"journal.txt"</span>;
+        <span class="keyword">int</span> choice;
+
+        <span class="keyword">do</span> {
+            System.out.println(<span class="string">"\n===== PERSONAL JOURNAL ====="</span>);
+            System.out.println(<span class="string">"1. Write a New Entry"</span>);
+            System.out.println(<span class="string">"2. View All Entries"</span>);
+            System.out.println(<span class="string">"3. Exit"</span>);
+            System.out.print(<span class="string">"Enter your choice: "</span>);
+            choice = scanner.nextInt();
+            scanner.nextLine(); <span class="comment">// Consume leftover newline</span>
+
+            <span class="keyword">if</span> (choice == <span class="number">1</span>) {
+                System.out.print(<span class="string">"Enter your name: "</span>); String name = scanner.nextLine();
+                System.out.print(<span class="string">"Enter date: "</span>); String date = scanner.nextLine();
+                System.out.println(<span class="string">"Write your journal entry:"</span>);
+                String entry = scanner.nextLine();
+
+                <span class="keyword">try</span> {
+                    <span class="comment">// 'true' enables append mode!</span>
+                    BufferedWriter writer = <span class="keyword">new</span> BufferedWriter(<span class="keyword">new</span> FileWriter(fileName, <span class="keyword">true</span>));
+                    writer.write(<span class="string">"Date: "</span> + date + <span class="string">" | Author: "</span> + name);
+                    writer.newLine();
+                    writer.write(entry);
+                    writer.newLine();
+                    writer.write(<span class="string">"-------------------------"</span>);
+                    writer.newLine();
+                    writer.close();
+                    System.out.println(<span class="string">"Journal entry saved successfully!"</span>);
+                } <span class="keyword">catch</span> (IOException e) {
+                    System.out.println(<span class="string">"Error saving entry."</span>);
+                }
+            } <span class="keyword">else if</span> (choice == <span class="number">2</span>) {
+                <span class="keyword">try</span> {
+                    BufferedReader reader = <span class="keyword">new</span> BufferedReader(<span class="keyword">new</span> FileReader(fileName));
+                    String line;
+                    System.out.println(<span class="string">"\n===== JOURNAL ENTRIES ====="</span>);
+                    <span class="keyword">boolean</span> isEmpty = <span class="keyword">true</span>;
+                    <span class="keyword">while</span> ((line = reader.readLine()) != <span class="keyword">null</span>) {
+                        System.out.println(line);
+                        isEmpty = <span class="keyword">false</span>;
+                    }
+                    reader.close();
+                    <span class="keyword">if</span> (isEmpty) System.out.println(<span class="string">"No journal entries available."</span>);
+                } <span class="keyword">catch</span> (IOException e) {
+                    System.out.println(<span class="string">"No journal found or error reading."</span>);
+                }
+            }
+        } <span class="keyword">while</span> (choice != <span class="number">3</span>);
+    }
+}</pre>
+        </article>
+
+        <article class="topic">
+          <h3>Advanced File Handling (Activity 3: Grade Management)</h3>
+          <p>For your final activity, you will combine everything: a <code>do-while</code> menu, <code>if-else</code> logic, and File I/O. We'll use a comma-separated format (e.g., <code>ID,Name,Subject,Grade</code>) to make reading and calculating the average much easier.</p>
+          <span class="code-label">Activity 3: Student Grade Management System</span>
+          <pre class="code-block"><span class="keyword">import</span> java.io.*;
+<span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public class</span> <span class="type">StudentGradeManagement</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner scanner = <span class="keyword">new</span> Scanner(System.in);
+        String fileName = <span class="string">"grades.txt"</span>;
+        <span class="keyword">int</span> choice;
+
+        <span class="keyword">do</span> {
+            System.out.println(<span class="string">"\n===== STUDENT GRADE MANAGEMENT ====="</span>);
+            System.out.println(<span class="string">"1. Add Student Record"</span>);
+            System.out.println(<span class="string">"2. View All Student Records"</span>);
+            System.out.println(<span class="string">"3. Search Student Record"</span>);
+            System.out.println(<span class="string">"4. Calculate Class Average"</span>);
+            System.out.println(<span class="string">"5. Exit"</span>);
+            System.out.print(<span class="string">"Enter your choice: "</span>);
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            <span class="keyword">if</span> (choice == <span class="number">1</span>) {
+                System.out.print(<span class="string">"Enter Student ID: "</span>); String id = scanner.nextLine();
+                System.out.print(<span class="string">"Enter Student Name: "</span>); String name = scanner.nextLine();
+                System.out.print(<span class="string">"Enter Subject: "</span>); String subject = scanner.nextLine();
+                System.out.print(<span class="string">"Enter Grade: "</span>); String grade = scanner.nextLine();
+
+                <span class="keyword">try</span> {
+                    BufferedWriter writer = <span class="keyword">new</span> BufferedWriter(<span class="keyword">new</span> FileWriter(fileName, <span class="keyword">true</span>));
+                    writer.write(id + <span class="string">","</span> + name + <span class="string">","</span> + subject + <span class="string">","</span> + grade);
+                    writer.newLine();
+                    writer.close();
+                    System.out.println(<span class="string">"Student record saved successfully!"</span>);
+                } <span class="keyword">catch</span> (IOException e) { System.out.println(<span class="string">"Error saving."</span>); }
+
+            } <span class="keyword">else if</span> (choice == <span class="number">2</span>) {
+                <span class="keyword">try</span> {
+                    BufferedReader reader = <span class="keyword">new</span> BufferedReader(<span class="keyword">new</span> FileReader(fileName));
+                    String line;
+                    System.out.println(<span class="string">"\n===== STUDENT RECORDS ====="</span>);
+                    <span class="keyword">while</span> ((line = reader.readLine()) != <span class="keyword">null</span>) {
+                        String[] parts = line.split(<span class="string">","</span>);
+                        System.out.printf(<span class="string">"%-10s %-15s %-15s %-5s%n"</span>, parts[<span class="number">0</span>], parts[<span class="number">1</span>], parts[<span class="number">2</span>], parts[<span class="number">3</span>]);
+                    }
+                    reader.close();
+                } <span class="keyword">catch</span> (IOException e) { System.out.println(<span class="string">"No records found."</span>); }
+
+            } <span class="keyword">else if</span> (choice == <span class="number">3</span>) {
+                System.out.print(<span class="string">"Enter Student ID to search: "</span>);
+                String searchId = scanner.nextLine();
+                <span class="keyword">try</span> {
+                    BufferedReader reader = <span class="keyword">new</span> BufferedReader(<span class="keyword">new</span> FileReader(fileName));
+                    String line; <span class="keyword">boolean</span> found = <span class="keyword">false</span>;
+                    <span class="keyword">while</span> ((line = reader.readLine()) != <span class="keyword">null</span>) {
+                        <span class="keyword">if</span> (line.startsWith(searchId + <span class="string">","</span>)) {
+                            System.out.println(<span class="string">"Found: "</span> + line);
+                            found = <span class="keyword">true</span>; <span class="keyword">break</span>;
+                        }
+                    }
+                    reader.close();
+                    <span class="keyword">if</span> (!found) System.out.println(<span class="string">"Record not found."</span>);
+                } <span class="keyword">catch</span> (IOException e) { System.out.println(<span class="string">"Error searching."</span>); }
+
+            } <span class="keyword">else if</span> (choice == <span class="number">4</span>) {
+                <span class="keyword">try</span> {
+                    BufferedReader reader = <span class="keyword">new</span> BufferedReader(<span class="keyword">new</span> FileReader(fileName));
+                    String line; <span class="keyword">double</span> sum = <span class="number">0</span>; <span class="keyword">int</span> count = <span class="number">0</span>;
+                    <span class="keyword">while</span> ((line = reader.readLine()) != <span class="keyword">null</span>) {
+                        String[] parts = line.split(<span class="string">","</span>);
+                        sum += Double.parseDouble(parts[<span class="number">3</span>]);
+                        count++;
+                    }
+                    reader.close();
+                    <span class="keyword">if</span> (count > <span class="number">0</span>) System.out.println(<span class="string">"Total Students: "</span> + count + <span class="string">" | Class Average: "</span> + (sum / count));
+                    <span class="keyword">else</span> System.out.println(<span class="string">"No records to calculate."</span>);
+                } <span class="keyword">catch</span> (IOException e) { System.out.println(<span class="string">"Error calculating."</span>); }
+            }
+        } <span class="keyword">while</span> (choice != <span class="number">5</span>);
+    }
+}</pre>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="search-modal" class="app-dialog search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-content">
+      <div class="search-dialog-heading">
+        <h2 id="search-title">Search lessons</h2>
+        <button class="icon-btn search-close" type="button" aria-label="Close search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18.3 5.71-1.42-1.42L12 9.17 7.12 4.29 5.7 5.71 10.59 10.6 5.7 15.47l1.42 1.42L12 12.01l4.88 4.88 1.42-1.42-4.88-4.88 4.88-4.88Z"/></svg>
+        </button>
+      </div>
+      <label class="visually-hidden" for="search-input">Search lessons</label>
+      <input id="search-input" class="search-input" type="search" placeholder="Search lessons" autocomplete="off">
+      <ul id="search-results" class="search-results" aria-live="polite" aria-relevant="additions text"></ul>
+    </div>
+  </dialog>
+</body>
+</html>
