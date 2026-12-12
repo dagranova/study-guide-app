@@ -949,3 +949,204 @@ pre,
     animation: none;
   }
 }
+
+.offline-banner {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 140;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(28, 27, 31, 0.82);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -12px);
+  transition: opacity 0.2s, transform 0.2s;
+  backdrop-filter: blur(8px);
+}
+.offline-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lesson-actions,
+.lesson-section .test-me-button {
+  display: inline-flex;
+}
+.lesson-section .test-me-button {
+  min-height: 44px;
+  margin-top: 1.5rem;
+  margin-left: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-btn);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 500 0.9rem 'Roboto', sans-serif;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.lesson-section .test-me-button.completed {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.scroll-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 120;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.scroll-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.scroll-to-top svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.settings-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+.settings-action {
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-btn);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font: 500 0.875rem 'Roboto', sans-serif;
+  cursor: pointer;
+  text-align: center;
+}
+.settings-action.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.settings-action.danger {
+  border-color: #B3261E;
+  color: #B3261E;
+  background: transparent;
+}
+.exam-form {
+  display: grid;
+  gap: 0.75rem;
+}
+.exam-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.exam-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  font: 1rem 'Roboto', sans-serif;
+}
+
+.flashcard-dialog {
+  width: min(92vw, 520px);
+  max-width: 520px;
+}
+.flashcard-dialog-content {
+  padding: 1.25rem;
+}
+.flashcard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.flashcard-heading h2 {
+  margin: 0;
+  font: 600 1.25rem 'Montserrat', 'Roboto', sans-serif;
+}
+.flashcard-counter {
+  margin-bottom: 0.75rem;
+  color: var(--on-surface-variant);
+  text-align: center;
+  font-size: 0.875rem;
+}
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font: 600 1.25rem 'Montserrat', 'Roboto', sans-serif;
+  cursor: pointer;
+  perspective: 800px;
+}
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  transition: transform 0.35s;
+}
+.flashcard-back {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  transform: rotateY(180deg);
+}
+.flashcard.flipped .flashcard-front {
+  transform: rotateY(180deg);
+}
+.flashcard.flipped .flashcard-back {
+  transform: rotateY(360deg);
+}
+.flashcard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .settings-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .exam-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scroll-to-top {
+    right: 1.5rem;
+  }
+}

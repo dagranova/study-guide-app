@@ -76,9 +76,30 @@
         </section>
 
         <section class="settings-section" aria-labelledby="app-info-title">
-          <h2 id="app-info-title">App Info</h2>
-          <div class="app-info-row"><span>Version</span><strong>1.0</strong></div>
+          <h2 id="app-info-title">Software Update</h2>
+          <div class="app-info-row"><span>Current version</span><strong data-app-version>1.0</strong></div>
           <div class="app-info-row"><span>Built for</span><strong>SITS Department</strong></div>
+          <button class="settings-action primary" id="check-for-updates" type="button">Check for Updates</button>
+        </section>
+
+        <section class="settings-section" aria-labelledby="exam-title">
+          <h2 id="exam-title">Exam Countdown</h2>
+          <div class="exam-form">
+            <label for="exam-name">Exam name
+              <input id="exam-name" type="text" maxlength="60" placeholder="Final Exam">
+            </label>
+            <label for="exam-date">Exam date
+              <input id="exam-date" type="date">
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="share-title">
+          <h2 id="share-title">App Data</h2>
+          <div class="settings-actions">
+            <button class="settings-action" id="share-app" type="button">Share App</button>
+            <button class="settings-action danger" id="clear-cache" type="button">Clear Cache</button>
+          </div>
         </section>
 
         <section class="settings-section danger-zone" aria-labelledby="danger-zone-title">

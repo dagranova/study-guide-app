@@ -42,6 +42,12 @@ const startStudyGuideApp = () => {
   };
   setupSearchDelegation();
   window.setTimeout(setupSearchDelegation, 200);
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      document.querySelector('.capsule-search')?.click();
+    }
+  });
 
   const root = document.documentElement;
   const progressKeys = ['studyStreak', 'lastVisitDate', 'lastSubject', 'viewedLessons'];
@@ -144,48 +150,103 @@ const startStudyGuideApp = () => {
     return false;
   };
 
-  const checkForUpdates = async () => {
-    if (!window.Capacitor?.Plugins?.Network) return;
-    const network = window.Capacitor.Plugins.Network;
-    if (typeof network.getStatus !== 'function') return;
+  const showWhatsNew = () => {
+    if (localStorage.getItem('whatsNewV11Shown') === 'true') return;
+    localStorage.setItem('whatsNewV11Shown', 'true');
+    localStorage.setItem('appVersion', '1.1');
+    showDialog({
+      title: "What's New in v1.1",
+      message: 'Fixed Search\nAdded Dark Mode\nNew Lessons\nFlashcard Mode',
+      confirmLabel: 'Got it',
+      cancelLabel: 'Close'
+    });
+  };
 
-    const lastCheck = Number.parseInt(localStorage.getItem('lastUpdateCheck') || '0', 10);
-    const dayInMilliseconds = 24 * 60 * 60 * 1000;
-    const now = Date.now();
-    if (Number.isFinite(lastCheck) && lastCheck > 0 && now >= lastCheck && now - lastCheck < dayInMilliseconds) return;
+  const otaPlugins = [
+    window.Capacitor?.Plugins?.LiveUpdate,
+    window.Capacitor?.Plugins?.CapacitorUpdater,
+    window.Capacitor?.Plugins?.Updates
+  ].filter(Boolean);
 
-    localStorage.setItem('lastUpdateCheck', String(now));
-    try {
-      let connected;
+  otaPlugins.forEach(plugin => {
+    if (typeof plugin.addListener !== 'function') return;
+    ['updateDownloaded', 'downloadFinished', 'downloadComplete'].forEach(eventName => {
       try {
-        ({ connected } = await network.getStatus());
+        plugin.addListener(eventName, showWhatsNew);
       } catch (error) {
-        console.warn('Unable to read native network status.', error);
-        return;
+        console.warn(`Unable to listen for OTA event "${eventName}".`, error);
       }
-      if (!connected) return;
+    });
+  });
 
-      // TODO: Replace the placeholder manifest and release URLs with the app's public repository.
-      const response = await fetch('https://github.com/dagranova/study-guide-app/blob/main/www/version.json', {
-        cache: 'no-store'
-      });
+  const checkForUpdates = async ({ manual = false } = {}) => {
+    let connected = true;
+    if (window.Capacitor?.Plugins?.Network) {
+      const network = window.Capacitor.Plugins.Network;
+      if (typeof network.getStatus === 'function') {
+        try {
+          ({ connected } = await network.getStatus());
+        } catch (error) {
+          console.warn('Unable to read native network status.', error);
+          connected = false;
+        }
+      }
+    }
+    if (!connected) {
+      if (manual) showToast('You are offline');
+      return;
+    }
+
+    if (!manual) {
+      const lastCheck = Number.parseInt(localStorage.getItem('lastUpdateCheck') || '0', 10);
+      const now = Date.now();
+      if (Number.isFinite(lastCheck) && now - lastCheck < 24 * 60 * 60 * 1000) return;
+    }
+    localStorage.setItem('lastUpdateCheck', String(Date.now()));
+
+    try {
+      const response = await fetch('version.json', { cache: 'no-store' });
       if (!response.ok) throw new Error(`Version check failed: HTTP ${response.status}`);
       const manifest = await response.json();
       if (!parseVersion(manifest.version)) throw new Error('The update manifest contains an invalid version.');
 
-      const currentVersion = localStorage.getItem('appVersion') || '1.0.0';
-      if (!isNewerVersion(manifest.version, currentVersion)) return;
-      showDialog({
-        title: 'Update Available',
-        message: 'A new version is available. Open the release page to update.',
-        confirmLabel: 'View update',
-        cancelLabel: 'Not now',
-        onConfirm: () => window.open('https://github.com/user/repo/releases', '_blank', 'noopener')
-      });
+      const currentVersion = localStorage.getItem('appVersion') || '1.0';
+      const updateAvailable = isNewerVersion(manifest.version, currentVersion);
+      const versionLabel = document.querySelector('[data-app-version]');
+      if (versionLabel) versionLabel.textContent = currentVersion;
+
+      if (updateAvailable) {
+        showDialog({
+          title: 'Update Available',
+          message: `Version ${manifest.version} is available.`,
+          confirmLabel: 'Update',
+          cancelLabel: 'Not now',
+          onConfirm: () => {
+            const downloadPlugin = otaPlugins.find(plugin =>
+              typeof plugin.download === 'function' || typeof plugin.sync === 'function'
+            );
+            if (!downloadPlugin) {
+              showToast(`Version ${manifest.version} is available`);
+              return;
+            }
+            try {
+              if (typeof downloadPlugin.download === 'function') downloadPlugin.download();
+              else downloadPlugin.sync();
+            } catch (error) {
+              console.error('Unable to start the OTA download.', error);
+              showToast('Unable to start update');
+            }
+          }
+        });
+      } else if (manual) {
+        showToast('You are up to date');
+      }
     } catch (error) {
       console.warn('Study Guide update check was unavailable.', error);
+      if (manual) showToast('Unable to check for updates');
     }
   };
+  window.checkForUpdates = () => checkForUpdates({ manual: true });
   checkForUpdates();
 
   const greetingEl = document.getElementById('greeting');
@@ -195,14 +256,61 @@ const startStudyGuideApp = () => {
   }
 
   const countdownEl = document.getElementById('countdown');
+  const countdownDesc = document.querySelector('[data-countdown-description]');
+  const updateCountdown = () => {
+    if (!countdownEl) return;
+    const examDate = localStorage.getItem('examDate');
+    const examName = (localStorage.getItem('examName') || '').trim();
+    if (!examDate) {
+      countdownEl.textContent = 'Set Exam Date';
+      if (countdownDesc) countdownDesc.textContent = 'Open Settings';
+      return;
+    }
+    const selected = new Date(`${examDate}T00:00:00`);
+    if (Number.isNaN(selected.getTime())) {
+      countdownEl.textContent = 'Set Exam Date';
+      if (countdownDesc) countdownDesc.textContent = 'Open Settings';
+      return;
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.ceil((selected.getTime() - today.getTime()) / 86400000);
+    const name = examName || 'Exam';
+    countdownEl.textContent = days < 0 ? 'Exam passed' : days === 0 ? 'Today!' : `${days} ${days === 1 ? 'Day' : 'Days'} until ${name}`;
+    if (countdownDesc) countdownDesc.textContent = selected.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  };
   if (countdownEl) {
-    const targetDate = new Date('2026-10-28T00:00:00').getTime();
-    const updateCountdown = () => {
-      const distance = targetDate - Date.now();
-      countdownEl.textContent = distance < 0 ? 'Exam Day!' : `${Math.floor(distance / 86400000)} days left`;
-    };
     updateCountdown();
-    setInterval(updateCountdown, 3600000);
+    window.setInterval(updateCountdown, 3600000);
+  }
+
+  const offlineBanner = document.createElement('div');
+  offlineBanner.className = 'offline-banner';
+  offlineBanner.setAttribute('role', 'status');
+  offlineBanner.setAttribute('aria-live', 'polite');
+  offlineBanner.textContent = 'You are offline';
+
+  const setOfflineState = connected => {
+    offlineBanner.classList.toggle('visible', !connected);
+  };
+
+  document.body.prepend(offlineBanner);
+  if (window.Capacitor?.Plugins?.Network) {
+    const network = window.Capacitor.Plugins.Network;
+    if (typeof network.getStatus === 'function') {
+      network.getStatus().then(status => setOfflineState(Boolean(status.connected))).catch(() => {});
+    }
+    if (typeof network.addListener === 'function') {
+      try {
+        network.addListener('networkStatusChange', status => setOfflineState(Boolean(status.connected)));
+      } catch (error) {
+        console.warn('Unable to listen for native network changes.', error);
+      }
+    }
+  } else if (typeof navigator !== 'undefined' && 'onLine' in navigator) {
+    setOfflineState(navigator.onLine);
+    window.addEventListener('online', () => setOfflineState(true));
+    window.addEventListener('offline', () => setOfflineState(false));
   }
 
   const updateStudyStreak = () => {
@@ -369,7 +477,74 @@ const startStudyGuideApp = () => {
     });
   }
 
+  const examNameInput = document.getElementById('exam-name');
+  const examDateInput = document.getElementById('exam-date');
+  if (examNameInput) {
+    examNameInput.value = localStorage.getItem('examName') || '';
+    examNameInput.addEventListener('input', () => {
+      localStorage.setItem('examName', examNameInput.value.trim());
+      window.dispatchEvent(new StorageEvent('storage', { key: 'examName' }));
+    });
+  }
+  if (examDateInput) {
+    examDateInput.value = localStorage.getItem('examDate') || '';
+    examDateInput.addEventListener('change', () => {
+      localStorage.setItem('examDate', examDateInput.value);
+      window.dispatchEvent(new StorageEvent('storage', { key: 'examDate' }));
+    });
+  }
+
+  const updateButton = document.getElementById('check-for-updates');
+  updateButton?.addEventListener('click', () => checkForUpdates({ manual: true }));
+
+  const shareButton = document.getElementById('share-app');
+  shareButton?.addEventListener('click', async () => {
+    const url = 'https://dagranova.github.io/study-guide-app/';
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = url;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.append(textArea);
+        textArea.select();
+        const copied = document.execCommand('copy');
+        textArea.remove();
+        if (!copied) throw new Error('Clipboard copy was not permitted.');
+      }
+      showToast('Link Copied!');
+    } catch (error) {
+      console.error('Unable to copy the app link.', error);
+      showToast('Unable to copy link');
+    }
+  });
+
+  const clearCacheButton = document.getElementById('clear-cache');
+  clearCacheButton?.addEventListener('click', async () => {
+    const confirmed = await showDialog({
+      title: 'Clear Cache?',
+      message: 'This clears saved app data except your theme and color preferences.',
+      confirmLabel: 'Clear',
+      cancelLabel: 'Cancel',
+      danger: true
+    });
+    if (!confirmed) return;
+    const preserved = {
+      theme: localStorage.getItem('theme'),
+      colorTheme: localStorage.getItem('colorTheme')
+    };
+    localStorage.clear();
+    if (preserved.theme !== null) localStorage.setItem('theme', preserved.theme);
+    if (preserved.colorTheme !== null) localStorage.setItem('colorTheme', preserved.colorTheme);
+    window.location.reload();
+  });
+
   window.addEventListener('storage', event => {
+    if (event.key === 'examDate' || event.key === 'examName' || event.key === null) {
+      updateCountdown();
+    }
     if (event.key === 'viewedLessons' || event.key === null) {
       updateDashboardProgress();
       refreshLessonCompletionButtons();
@@ -570,6 +745,110 @@ const startStudyGuideApp = () => {
       }
     });
   });
+
+  const openFlashcards = section => {
+    const terms = [];
+    section.querySelectorAll('strong, b').forEach(element => {
+      const text = element.textContent.replace(/\s+/g, ' ').trim();
+      if (text && !terms.includes(text)) terms.push(text);
+    });
+    if (!terms.length) {
+      showToast('No flashcard terms found');
+      return;
+    }
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'app-dialog flashcard-dialog';
+    dialog.innerHTML = `
+      <div class="flashcard-dialog-content">
+        <div class="flashcard-heading">
+          <h2>Test Me</h2>
+          <button class="icon-btn flashcard-close" type="button" aria-label="Close flashcards">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18.3 5.71-1.42-1.42L12 9.17 7.12 4.29 5.7 5.71 10.59 10.6 5.7 15.47l1.42 1.42L12 12.01l4.88 4.88 1.42-1.42-4.88-4.88 4.88-4.88Z"/></svg>
+          </button>
+        </div>
+        <div class="flashcard-counter"></div>
+        <button class="flashcard" type="button" aria-label="Flip flashcard">
+          <span class="flashcard-front"></span>
+          <span class="flashcard-back" aria-hidden="true">Recall this term</span>
+        </button>
+        <div class="flashcard-actions">
+          <button class="dialog-button flashcard-prev" type="button">Previous</button>
+          <button class="dialog-button primary flashcard-next" type="button">Next</button>
+        </div>
+      </div>
+    `;
+    document.body.append(dialog);
+    let index = 0;
+    const card = dialog.querySelector('.flashcard');
+    const front = dialog.querySelector('.flashcard-front');
+    const back = dialog.querySelector('.flashcard-back');
+    const counter = dialog.querySelector('.flashcard-counter');
+    const renderCard = () => {
+      card.classList.remove('flipped');
+      front.textContent = terms[index];
+      back.textContent = 'Recall this term';
+      counter.textContent = `${index + 1} / ${terms.length}`;
+    };
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+      back.setAttribute('aria-hidden', String(!card.classList.contains('flipped')));
+    });
+    dialog.querySelector('.flashcard-next').addEventListener('click', () => {
+      index = (index + 1) % terms.length;
+      renderCard();
+    });
+    dialog.querySelector('.flashcard-prev').addEventListener('click', () => {
+      index = (index - 1 + terms.length) % terms.length;
+      renderCard();
+    });
+    const close = () => {
+      dialog.close();
+      dialog.remove();
+    };
+    dialog.querySelector('.flashcard-close').addEventListener('click', close);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      close();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) close();
+    });
+    renderCard();
+    dialog.showModal();
+  };
+
+  sections.forEach(section => {
+    let testButton = section.querySelector('.test-me-button');
+    if (!testButton) {
+      testButton = document.createElement('button');
+      testButton.type = 'button';
+      testButton.className = 'test-me-button';
+      testButton.textContent = 'Test Me';
+      section.append(testButton);
+    }
+    testButton.addEventListener('click', () => openFlashcards(section));
+  });
+
+  const subjectPageNames = ['coding.html', 'social.html', 'cwts.html'];
+  if (subjectPageNames.includes(pageName)) {
+    let scrollButton = document.querySelector('.scroll-to-top');
+    if (!scrollButton) {
+      scrollButton = document.createElement('button');
+      scrollButton.type = 'button';
+      scrollButton.className = 'scroll-to-top';
+      scrollButton.setAttribute('aria-label', 'Scroll to top');
+      scrollButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 1.41 1.41L11 8.83V19h2V8.83l4.59 4.58L19 12l-7-7Z"/></svg>';
+      document.body.append(scrollButton);
+    }
+    const updateScrollButton = () => scrollButton.classList.toggle('visible', window.scrollY > 300);
+    window.addEventListener('scroll', updateScrollButton, { passive: true });
+    updateScrollButton();
+    scrollButton.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  }
 
   if (sections.length) {
     const progressTrack = document.createElement('div');
