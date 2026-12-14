@@ -150,100 +150,62 @@ const startStudyGuideApp = () => {
     return false;
   };
 
-  const showWhatsNew = () => {
-    if (localStorage.getItem('whatsNewV11Shown') === 'true') return;
-    localStorage.setItem('whatsNewV11Shown', 'true');
-    localStorage.setItem('appVersion', '1.1');
-    showDialog({
-      title: "What's New in v1.1",
-      message: 'Fixed Search\nAdded Dark Mode\nNew Lessons\nFlashcard Mode',
-      confirmLabel: 'Got it',
-      cancelLabel: 'Close'
-    });
-  };
-
-  const otaPlugins = [
-    window.Capacitor?.Plugins?.LiveUpdate,
-    window.Capacitor?.Plugins?.CapacitorUpdater,
-    window.Capacitor?.Plugins?.Updates
-  ].filter(Boolean);
-
-  otaPlugins.forEach(plugin => {
-    if (typeof plugin.addListener !== 'function') return;
-    ['updateDownloaded', 'downloadFinished', 'downloadComplete'].forEach(eventName => {
-      try {
-        plugin.addListener(eventName, showWhatsNew);
-      } catch (error) {
-        console.warn(`Unable to listen for OTA event "${eventName}".`, error);
-      }
-    });
-  });
+  const otaBaseUrl = 'https://raw.githubusercontent.com/dagranova/study-guide-app/main/www';
+  const otaFiles = [
+    'index.html',
+    'math.html',
+    'coding.html',
+    'social.html',
+    'cwts.html',
+    'settings.html',
+    'css/style.css',
+    'js/app.js',
+    'js/search-index.js'
+  ];
 
   const checkForUpdates = async ({ manual = false } = {}) => {
-    let connected = true;
-    if (window.Capacitor?.Plugins?.Network) {
-      const network = window.Capacitor.Plugins.Network;
-      if (typeof network.getStatus === 'function') {
-        try {
-          ({ connected } = await network.getStatus());
-        } catch (error) {
-          console.warn('Unable to read native network status.', error);
-          connected = false;
-        }
-      }
-    }
-    if (!connected) {
-      if (manual) showToast('You are offline');
-      return;
-    }
-
-    if (!manual) {
-      const lastCheck = Number.parseInt(localStorage.getItem('lastUpdateCheck') || '0', 10);
-      const now = Date.now();
-      if (Number.isFinite(lastCheck) && now - lastCheck < 24 * 60 * 60 * 1000) return;
-    }
-    localStorage.setItem('lastUpdateCheck', String(Date.now()));
-
     try {
-      const response = await fetch('version.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Version check failed: HTTP ${response.status}`);
-      const manifest = await response.json();
+      const network = window.Capacitor?.Plugins?.Network;
+      let connected = navigator.onLine !== false;
+      if (network && typeof network.getStatus === 'function') {
+        const status = await network.getStatus();
+        connected = Boolean(status.connected);
+      }
+      if (!connected) return;
+
+      const versionResponse = await fetch(`${otaBaseUrl}/version.json`, { cache: 'no-store' });
+      if (!versionResponse.ok) throw new Error(`Version check failed: HTTP ${versionResponse.status}`);
+      const manifest = await versionResponse.json();
       if (!parseVersion(manifest.version)) throw new Error('The update manifest contains an invalid version.');
 
-      const currentVersion = localStorage.getItem('appVersion') || '1.0';
-      const updateAvailable = isNewerVersion(manifest.version, currentVersion);
-      const versionLabel = document.querySelector('[data-app-version]');
-      if (versionLabel) versionLabel.textContent = currentVersion;
-
-      if (updateAvailable) {
-        showDialog({
-          title: 'Update Available',
-          message: `Version ${manifest.version} is available.`,
-          confirmLabel: 'Update',
-          cancelLabel: 'Not now',
-          onConfirm: () => {
-            const downloadPlugin = otaPlugins.find(plugin =>
-              typeof plugin.download === 'function' || typeof plugin.sync === 'function'
-            );
-            if (!downloadPlugin) {
-              showToast(`Version ${manifest.version} is available`);
-              return;
-            }
-            try {
-              if (typeof downloadPlugin.download === 'function') downloadPlugin.download();
-              else downloadPlugin.sync();
-            } catch (error) {
-              console.error('Unable to start the OTA download.', error);
-              showToast('Unable to start update');
-            }
-          }
-        });
-      } else if (manual) {
-        showToast('You are up to date');
+      const currentVersion = localStorage.getItem('appVersion') || '0.0';
+      if (!isNewerVersion(manifest.version, currentVersion)) {
+        if (manual) showToast('You are up to date');
+        return;
       }
+
+      const filesystem = window.Capacitor?.Plugins?.Filesystem;
+      if (!filesystem || typeof filesystem.writeFile !== 'function') return;
+
+      const files = await Promise.all(otaFiles.map(async path => {
+        const response = await fetch(`${otaBaseUrl}/${path}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Update download failed for ${path}: HTTP ${response.status}`);
+        return { path, data: await response.text() };
+      }));
+
+      await Promise.all(files.map(({ path, data }) => filesystem.writeFile({
+        path: `study-guide-updates/${manifest.version}/${path}`,
+        data,
+        directory: 'DATA',
+        encoding: 'utf8',
+        recursive: true
+      })));
+
+      localStorage.setItem('appVersion', manifest.version);
+      showToast('Update files saved');
+      window.setTimeout(() => window.location.reload(), 900);
     } catch (error) {
-      console.warn('Study Guide update check was unavailable.', error);
-      if (manual) showToast('Unable to check for updates');
+      console.warn('Study Guide update check failed; continuing with bundled files.', error);
     }
   };
   window.checkForUpdates = () => checkForUpdates({ manual: true });
