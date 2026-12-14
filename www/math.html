@@ -3,10 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engineering Economy and Math study guide covering Simple Interest, Compound Interest, Annuity, and more.">
   <link rel="stylesheet" href="css/style.css">
   <title>Math | Study Guide</title>
+
+  <!-- KaTeX (formula rendering) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
   <script src="js/search-index.js" defer></script>
   <script src="js/app.js" defer></script>
+
+  <!-- Scoped styles for math content -->
+  <style>
+    .lesson-section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .lesson-section h2 { border-bottom: 2px solid var(--primary-color, #007bff); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .lesson-section h3 { margin-top: 1.5rem; color: var(--text-color, #333); }
+    .formula-block {
+      background: rgba(127,127,127,.08);
+      border-left: 4px solid var(--primary-color, #007bff);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .key-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .key-terms dt { font-weight: 600; }
+    .key-terms dd { margin-left: 0; opacity: 0.85; font-size: 0.95rem; }
+    .worked-example {
+      background: rgba(0, 123, 255, 0.05);
+      border: 1px solid rgba(0, 123, 255, 0.2);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .worked-example ol { padding-left: 1.25rem; }
+    .worked-example li { margin: 0.5rem 0; }
+    .exam-pointers { list-style: none; padding-left: 0; }
+    .exam-pointers li { margin: 0.5rem 0; padding-left: 1rem; border-left: 3px solid var(--primary-color, #007bff); }
+    .note { font-style: italic; opacity: 0.8; font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <header class="top-app-bar">
@@ -29,29 +66,182 @@
     <aside class="sidebar">
       <h2>Math Lessons</h2>
       <nav class="lesson-nav" aria-label="Math table of contents">
-        <a href="#lesson-1" class="active">Lesson 1</a>
-        <a href="#lesson-2">Lesson 2</a>
-        <a href="#lesson-3">Lesson 3</a>
+        <a href="#final-exam-pointers" class="active" aria-current="page">Final Exam Pointers</a>
+        <a href="#engineering-economy">Engineering Economy</a>
+        <a href="#simple-interest">Simple Interest</a>
+        <a href="#compound-interest">Compound Interest</a>
+        <a href="#nominal-effective">Nominal &amp; Effective Rates</a>
+        <a href="#discount-inflation">Discount &amp; Inflation Rate</a>
+        <a href="#annuity">Annuity</a>
         <a href="cwts.html">CWTS</a>
         <a href="settings.html">Settings</a>
       </nav>
     </aside>
+
     <main class="main-content">
-      <h1>Math</h1>
-      <section id="lesson-1" class="lesson-section">
-        <h2>Lesson 1</h2>
-        <p>Add lesson content here.</p>
+      <h1>Math &amp; Engineering Economy</h1>
+
+      <!-- 0. EXAM POINTERS -->
+      <section id="final-exam-pointers" class="lesson-section">
+        <h2>Final Exam Pointers</h2>
+        <p><strong>Types of Exam</strong></p>
+        <ul class="exam-pointers">
+          <li><strong>Test I:</strong> Multiple Choice (1–20 items)</li>
+          <li><strong>Test II:</strong> Identification (1–10 items)</li>
+          <li><strong>Test III:</strong> Problem Solving, Multiple Choice (1–40 items)</li>
+        </ul>
+        <p><strong>Covered topics:</strong> Engineering Economy, Simple Interest, Compound Interest, Nominal &amp; Effective Rates, Discount &amp; Inflation Rate, Annuity.</p>
       </section>
-      <section id="lesson-2" class="lesson-section">
-        <h2>Lesson 2</h2>
-        <p>Add lesson content here.</p>
+
+      <!-- 1. ENGINEERING ECONOMY INTRO -->
+      <section id="engineering-economy" class="lesson-section">
+        <h2>Engineering Economy</h2>
+        <p>Engineering Economy involves formulating, estimating, and evaluating the expected economic outcomes of alternatives designed to accomplish a defined purpose. It ensures the best use of capital.</p>
+        
+        <h3>Core Concepts</h3>
+        <dl class="key-terms">
+          <dt>Time Value of Money</dt><dd>A concept explaining the change in the amount of money over time for funds that are owned (invested) or owed (borrowed).</dd>
+          <dt>Interest</dt><dd>The rental for the use of money. Amount paid for borrowing or received from investing.</dd>
+          <dt>Equivalence</dt><dd>Economic concept meaning different sums of money at different times can be equal in economic value.</dd>
+          <dt>Cash Inflows</dt><dd>Receipts, revenues, incomes, and savings generated by a project.</dd>
+          <dt>Cash Outflows</dt><dd>Costs, disbursements, expenses, and taxes caused by a project.</dd>
+          <dt>Net Cash Flow</dt><dd>\( \text{Cash Inflows} - \text{Cash Outflows} \)</dd>
+        </dl>
+        <p class="note">Note: The end-of-period convention assumes all cash flows take place at the end of the interest period in which they occur.</p>
       </section>
-      <section id="lesson-3" class="lesson-section">
-        <h2>Lesson 3</h2>
-        <p>Add lesson content here.</p>
+
+      <!-- 2. SIMPLE INTEREST -->
+      <section id="simple-interest" class="lesson-section">
+        <h2>Simple Interest</h2>
+        <p>Calculated using the principal only, ignoring any interest accrued in preceding periods.</p>
+        <ul>
+          <li><strong>Ordinary simple interest:</strong> Computed on the basis of 12 months of 30 days each (360 days a year).</li>
+          <li><strong>Exact simple interest:</strong> Based on the exact number of days in a year (365 or 366 for leap year).</li>
+        </ul>
+        <div class="formula-block">
+          $$ I = P \cdot i \cdot n $$
+          $$ F = P(1 + i \cdot n) $$
+        </div>
+        <dl class="key-terms">
+          <dt>P</dt><dd>Principal or present worth</dd>
+          <dt>i</dt><dd>Interest rate per period</dd>
+          <dt>n</dt><dd>Number of interest periods</dd>
+          <dt>F</dt><dd>Accumulated amount or future worth</dd>
+        </dl>
       </section>
+
+      <!-- 3. COMPOUND INTEREST -->
+      <section id="compound-interest" class="lesson-section">
+        <h2>Compound Interest</h2>
+        <p>The interest accrued for each period is calculated on the principal <em>plus</em> the total amount of interest accumulated in all previous periods.</p>
+        <div class="formula-block">
+          <p><strong>Discrete Compounding:</strong></p>
+          $$ F = P(1 + i)^n $$
+          <p><strong>Continuous Compounding:</strong></p>
+          $$ F = P \cdot e^{rn} $$
+        </div>
+        <dl class="key-terms">
+          <dt>i</dt><dd>Interest rate per compounding period</dd>
+          <dt>n</dt><dd>Total number of compounding periods</dd>
+          <dt>r</dt><dd>Nominal annual interest rate (for continuous)</dd>
+          <dt>e</dt><dd>Euler's number (\( \approx 2.71828 \))</dd>
+        </dl>
+      </section>
+
+      <!-- 4. NOMINAL & EFFECTIVE -->
+      <section id="nominal-effective" class="lesson-section">
+        <h2>Nominal &amp; Effective Rates</h2>
+        <p>The <strong>nominal rate</strong> specifies the rate of interest and the number of interest periods in one year. The <strong>effective rate</strong> is the actual or exact rate of interest on the principal during one year.</p>
+        <div class="formula-block">
+          $$ i_{eff} = \left(1 + \frac{r}{m}\right)^{m} - 1 $$
+        </div>
+        <dl class="key-terms">
+          <dt>r</dt><dd>Nominal annual interest rate</dd>
+          <dt>m</dt><dd>Number of compounding periods per year</dd>
+        </dl>
+      </section>
+
+      <!-- 5. DISCOUNT & INFLATION -->
+      <section id="discount-inflation" class="lesson-section">
+        <h2>Discount &amp; Inflation Rate</h2>
+        <p><strong>Discount rate:</strong> An estimate of how much less something is worth if received in the future. Interest is deducted immediately from the loan.</p>
+        <p><strong>Inflation rate:</strong> An increase in the amount of money necessary to obtain the same goods/services. It erodes <strong>purchasing power</strong>.</p>
+        
+        <div class="formula-block">
+          <p><strong>Actual Interest Rate for a Discounted Loan (1 year):</strong></p>
+          $$ i = \frac{d}{1 - d} $$
+          <p><strong>Combined Nominal Rate (with inflation):</strong></p>
+          $$ i_{nominal} = i_{real} + f + (i_{real} \cdot f) $$
+        </div>
+        <dl class="key-terms">
+          <dt>d</dt><dd>Stated discount rate (decimal)</dd>
+          <dt>i</dt><dd>Actual interest rate</dd>
+          <dt>f</dt><dd>Inflation rate</dd>
+          <dt>i_real</dt><dd>Real MARR (minimum attractive rate of return)</dd>
+        </dl>
+
+        <div class="worked-example">
+          <h3>Worked Example: Discounted Loan</h3>
+          <p><strong>Problem:</strong> A farmer borrows ₱10,000 at a stated rate of 15% for one year. Interest is deducted immediately. Find the actual annual interest rate.</p>
+          <ol>
+            <li>Identify given: \( d = 0.15 \), \( n = 1 \)</li>
+            <li>Apply formula: \( i = \frac{0.15}{1 - 0.15} \)</li>
+            <li>Calculate: \( i = \frac{0.15}{0.85} \approx 0.1765 \)</li>
+            <li><strong>Answer:</strong> The actual interest rate is approximately <strong>17.65%</strong> per year.</li>
+          </ol>
+        </div>
+
+        <div class="worked-example">
+          <h3>Worked Example: Inflation Decision</h3>
+          <p><strong>Problem:</strong> Plan A: Buy equipment now for ₱200,000. Plan B: Buy in 3 years for ₱300,000. Real MARR = 12%, Inflation = 3%. Which to choose?</p>
+          <ol>
+            <li><strong>Without inflation:</strong> \( PV_B = \frac{300,000}{(1.12)^3} = ₱213,534.07 \). Choose <strong>Plan A</strong> (lower cost).</li>
+            <li><strong>With inflation:</strong> Find nominal rate: \( i = 0.12 + 0.03 + (0.12)(0.03) = 0.1536 \) (15.36%).</li>
+            <li>Calculate PV with inflation: \( PV_B = \frac{300,000}{(1.1536)^3} = ₱195,413.93 \).</li>
+            <li><strong>Answer:</strong> Choose <strong>Plan B</strong> (purchase later) because its present cost is lower.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. ANNUITY -->
+      <section id="annuity" class="lesson-section">
+        <h2>Annuity</h2>
+        <p>An annuity is a series of <strong>equal payments</strong> occurring at equal periods of time.</p>
+        <p><strong>Ordinary Annuity:</strong> Equal payments are made at the <em>end</em> of each payment period starting from the first period.</p>
+        
+        <div class="formula-block">
+          <p><strong>Present Worth (P) of Ordinary Annuity:</strong></p>
+          $$ P = A \left[ \frac{(1+i)^n - 1}{i(1+i)^n} \right] $$
+          <p><strong>Future Worth (F) of Ordinary Annuity:</strong></p>
+          $$ F = A \left[ \frac{(1+i)^n - 1}{i} \right] $$
+          <p><strong>Solving for n (Discounted Payback Period):</strong></p>
+          $$ n = \frac{-\ln\left(1 - \frac{P \cdot i}{A}\right)}{\ln(1+i)} $$
+        </div>
+        <dl class="key-terms">
+          <dt>A</dt><dd>Uniform payment amount</dd>
+          <dt>P</dt><dd>Present worth of the annuity</dd>
+          <dt>F</dt><dd>Future worth of the annuity</dd>
+          <dt>i</dt><dd>Interest rate per period</dd>
+          <dt>n</dt><dd>Number of periods</dd>
+        </dl>
+
+        <div class="worked-example">
+          <h3>Worked Example: Gravity Dam Payback</h3>
+          <p><strong>Problem:</strong> Flood damage averages ₱700,000/yr. A dam costs ₱2,500,000 with ₱20,000/yr maintenance. Interest = 8%. How many years to pay for itself?</p>
+          <ol>
+            <li>Calculate net annual savings: \( A = 700,000 - 20,000 = ₱680,000 \)</li>
+            <li>Identify given: \( P = 2,500,000 \), \( i = 0.08 \)</li>
+            <li>Apply formula for n: \( n = \frac{-\ln(1 - \frac{2,500,000 \cdot 0.08}{680,000})}{\ln(1.08)} \)</li>
+            <li>Calculate: \( n = \frac{-\ln(1 - 0.2941)}{0.07696} = \frac{-\ln(0.7059)}{0.07696} \approx 4.53 \)</li>
+            <li><strong>Answer:</strong> The discounted payback period is approximately <strong>4.53 years</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
     </main>
   </div>
+
+  <!-- Search Modal (Kept identical to your original) -->
   <dialog id="search-modal" class="app-dialog search-dialog" aria-labelledby="search-title">
     <div class="search-dialog-content">
       <div class="search-dialog-heading">
@@ -65,5 +255,20 @@
       <ul id="search-results" class="search-results" aria-live="polite" aria-relevant="additions text"></ul>
     </div>
   </dialog>
+
+  <!-- Trigger KaTeX rendering -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$",  right: "$$",  display: true  },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
 </body>
 </html>

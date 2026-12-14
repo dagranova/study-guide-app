@@ -640,6 +640,7 @@ const startStudyGuideApp = () => {
   const lessonBackdrop = document.querySelector('.nav-backdrop, .mobile-backdrop');
   const closeDrawers = () => {
     document.body.classList.remove('drawer-open', 'nav-open');
+    lessonDrawer?.classList.remove('sidebar--open');
     if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
     if (lessonBackdrop) lessonBackdrop.setAttribute('hidden', '');
   };
@@ -647,6 +648,9 @@ const startStudyGuideApp = () => {
     menuButton.addEventListener('click', () => {
       const openClass = drawer ? 'drawer-open' : 'nav-open';
       const open = document.body.classList.toggle(openClass);
+      if (lessonDrawer?.classList.contains('sidebar')) {
+        lessonDrawer.classList.toggle('sidebar--open', open);
+      }
       menuButton.setAttribute('aria-expanded', String(open));
       if (lessonBackdrop) {
         if (open) lessonBackdrop.removeAttribute('hidden');
@@ -830,7 +834,7 @@ const startStudyGuideApp = () => {
     testButton.addEventListener('click', () => openFlashcards(section));
   });
 
-  const subjectPageNames = ['coding.html', 'social.html', 'cwts.html'];
+  const subjectPageNames = ['coding.html', 'social.html', 'cwts.html', 'math.html'];
   if (subjectPageNames.includes(pageName)) {
     let scrollButton = document.querySelector('.scroll-to-top');
     if (!scrollButton) {
@@ -905,7 +909,7 @@ const startStudyGuideApp = () => {
     }
 
     const matches = searchIndex.filter(item => {
-      const searchableText = [item.title, item.subject].join(' ').toLocaleLowerCase();
+      const searchableText = [item.title, item.subject, item.text].join(' ').toLocaleLowerCase();
       return searchableText.includes(query);
     });
 
@@ -972,13 +976,16 @@ const startStudyGuideApp = () => {
 
   const navLinks = [...document.querySelectorAll('.lesson-nav a[href^="#"]')];
   if (navLinks.length && 'IntersectionObserver' in window) {
-    const observedSections = navLinks
-      .map(link => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
+    const observedSections = [...document.querySelectorAll('.lesson-section')];
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+          navLinks.forEach(link => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
