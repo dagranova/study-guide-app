@@ -364,11 +364,12 @@ body.drawer-open .drawer-backdrop { opacity: 1; pointer-events: auto; }
   border-radius: 20px;
   padding: 2rem;
   margin-bottom: 2rem;
-  scroll-margin-top: 88px;
+  scroll-margin-top: 80px;
   box-shadow: var(--shadow-1);
   min-width: 0;
   overflow-wrap: break-word;
 }
+.formula-block { overflow-x: auto; }
 .lesson-head { margin-bottom: 1rem; }
 .lesson-number {
   display: inline-block;
@@ -584,7 +585,7 @@ code {
 .dialog-button.danger { background: #B3261E; color: #FFFFFF; }
 .dialog-button.danger:hover { background: #8C1D18; }
 
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .top-app-bar { padding: 0 1rem; }
   .subject-nav { display: none; }
   .menu-btn { display: flex; }
@@ -593,7 +594,7 @@ code {
   .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .top-app-bar { padding: 0 0.75rem; gap: 0.25rem; }
   .menu-btn { display: flex; }
   .brand { margin-right: auto; }
@@ -620,6 +621,7 @@ code {
     transition: transform 0.25s ease;
   }
   body.nav-open .lesson-nav, body.nav-open .sidebar { transform: translateX(0); }
+  .sidebar.sidebar--open { transform: translateX(0); }
   body.nav-open .nav-backdrop, body.nav-open .mobile-backdrop { display: block; }
   .lesson-section { padding: 1.25rem; }
   .lesson-head h2 { font-size: 1.25rem; }
@@ -911,7 +913,7 @@ pre,
 .subject-card .card-progress-track { overflow: hidden; }
 .subject-card .card-progress-fill { width: 0; }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   body { padding-bottom: 0; }
   .top-app-bar { padding-inline: 1.5rem; }
   body:not(.dashboard-page) .top-app-bar .menu-btn { display: none; }
@@ -1139,7 +1141,7 @@ pre,
   margin-top: 1rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   .settings-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
