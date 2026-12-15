@@ -50,7 +50,7 @@
 </head>
 <body>
 
-  <header class="top-app-bar">
+  <header class="top-app-bar has-study-tools">
     <button class="icon-btn back-button" type="button" aria-label="Go back">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg>
     </button>
@@ -58,6 +58,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
     </button>
     <h1 class="app-bar-title">Coding</h1>
+    <div class="study-tools" role="group" aria-label="Study tools">
+      <button class="icon-btn study-tool-btn focus-mode-toggle" type="button" aria-label="Enter Focus Mode" title="Focus Mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5 0-9.27 3.11-11 7 1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+      </button>
+    </div>
     <nav class="capsule-nav" aria-label="Main navigation">
       <a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg></a>
       <button class="capsule-search" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79L20 22l2-2-6.5-6ZM10 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg></button>
@@ -88,61 +93,295 @@
         <header class="lesson-head">
           <span class="lesson-number">Lesson 1</span>
           <h2>Java Fundamentals</h2>
-          <p class="lesson-intro">Before we build complex programs, we need to understand the basic building blocks. Think of this as learning the alphabet before writing a novel.</p>
+          <p class="lesson-intro">Learn how Java programs are planned, written, and tested. Think of this as learning the recipe, tools, and ingredients before cooking a complete meal.</p>
         </header>
 
         <article class="topic">
-          <h3>The Anatomy of a Java Program</h3>
-          <p>Every Java program needs a specific skeleton to run. If you miss one piece, the program won't start.</p>
+          <h3>Intro to Computers and the 5-Step Process</h3>
+          <p>A computer only follows instructions exactly as it receives them. Building a program is like cooking a meal: you decide what to make, plan the steps, prepare the ingredients, taste the result, and fix any mistakes.</p>
           <ul class="key-points">
-            <li><strong><code>public class Main</code></strong>: The container for your code. The filename must match this name exactly.</li>
-            <li><strong><code>public static void main(String[] args)</code></strong>: The "ignition key." Java always looks for this exact line to start running your program.</li>
-            <li><strong><code>System.out.println()</code> (Sout)</strong>: The "voice" of the program. It prints text to the screen and moves to a new line. (Shortcut: type <code>sout</code> + Tab in most IDEs).</li>
+            <li><strong>1. Analysis:</strong> Understand the problem and what information is needed.</li>
+            <li><strong>2. Design:</strong> Plan the solution, inputs, outputs, and main steps.</li>
+            <li><strong>3. Coding:</strong> Translate the plan into Java instructions.</li>
+            <li><strong>4. Testing:</strong> Run the program and try normal and unusual data.</li>
+            <li><strong>5. Debugging:</strong> Find and fix the cause of any failure.</li>
           </ul>
-          <span class="code-label">Example: Hello World</span>
+          <p><a href="https://www.w3schools.com/java/java_intro.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic">
+          <h3>Algorithms, Pseudocode, and Flowcharting</h3>
+          <p>An <strong>algorithm</strong> is an ordered set of steps that solves a problem. Planning first is like writing a recipe before turning on the stove. <strong>Pseudocode</strong> is a plain-language plan, while a <strong>flowchart</strong> is a diagram of the same steps using shapes and arrows.</p>
+          <ul class="key-points">
+            <li><strong>Input:</strong> Ask the user for an age.</li>
+            <li><strong>Decision:</strong> Check whether the age is at least 18.</li>
+            <li><strong>Output:</strong> Display an appropriate message.</li>
+          </ul>
+          <span class="code-label">Pseudocode Example: Checking Age</span>
+          <pre class="code-block"><span class="comment">START
+Ask user for age
+IF age is 18 or older
+    Display "You are an adult"
+ELSE
+    Display "You are a minor"
+END IF
+END</span></pre>
+          <p><a href="https://www.w3schools.com/dsa/dsa_intro.php" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic">
+          <h3>Anatomy of a Java Program</h3>
+          <p>A Java program has required parts that give the computer a place to start. The structure is like the cover and first chapter of a book: the cover identifies the book, and the opening section begins the story.</p>
+          <ul class="key-points">
+            <li><strong><code>public class Main</code></strong>: Creates the class that contains the program. Its name normally matches the Java filename.</li>
+            <li><strong><code>main</code> method:</strong> The starting point with the signature <code>public static void main(String[] args)</code>.</li>
+            <li><strong><code>System.out.println</code></strong>: Prints a value and moves to the next line.</li>
+          </ul>
+          <span class="code-label">Example: Basic Java Structure</span>
           <pre class="code-block"><span class="keyword">public class</span> <span class="type">Main</span> {
     <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
-        <span class="comment">// This prints text to the console</span>
-        System.out.println(<span class="string">"Hello, World!"</span>); 
+        System.out.println(<span class="string">"Hello, Java!"</span>);
     }
 }</pre>
+          <p><a href="https://www.w3schools.com/java/java_syntax.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
         </article>
 
         <article class="topic">
-          <h3>Variables and Data Types (The Storage Boxes)</h3>
-          <p>Variables are like labeled boxes where you store information. You must tell Java what <em>type</em> of box you are using.</p>
+          <h3>Variables, Constants, and Data Types</h3>
+          <p>Variables are labeled boxes that hold values. Java requires each box to have a data type, such as whole number or text. A <code>final</code> variable is a constant—a box that cannot change after it is assigned.</p>
           <ul class="key-points">
-            <li><strong><code>int</code></strong>: For whole numbers (e.g., <code>int age = 20;</code>). Think of it as a box for counting apples.</li>
-            <li><strong><code>double</code></strong>: For decimals (e.g., <code>double price = 10.50;</code>). Think of it as a box for measuring money or weight.</li>
-            <li><strong><code>String</code></strong>: For text (e.g., <code>String name = "Juan";</code>). Always use double quotes <code>""</code> and a capital 'S'.</li>
-            <li><strong><code>boolean</code></strong>: For true/false conditions (e.g., <code>boolean isPassed = true;</code>). Like a light switch.</li>
+            <li><strong><code>int</code></strong>: Whole numbers, such as <code>25</code>.</li>
+            <li><strong><code>double</code></strong>: Decimal numbers, such as <code>98.6</code>.</li>
+            <li><strong><code>String</code></strong>: Text, such as <code>"Maria"</code>.</li>
+            <li><strong><code>boolean</code></strong>: A true or false value.</li>
+            <li><strong><code>char</code></strong>: One character, such as <code>'A'</code>.</li>
           </ul>
+          <span class="code-label">Variables and Constants</span>
+          <pre class="code-block"><span class="keyword">int</span> age = <span class="number">18</span>;
+<span class="keyword">double</span> grade = <span class="number">92.5</span>;
+<span class="keyword">String</span> name = <span class="string">"Maria"</span>;
+<span class="keyword">boolean</span> isActive = <span class="keyword">true</span>;
+<span class="keyword">char</span> section = <span class="string">'A'</span>;
+<span class="keyword">final double</span> PI = <span class="number">3.1416</span>; <span class="comment">// Cannot be changed</span></pre>
+          <p><a href="https://www.w3schools.com/java/java_variables.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
         </article>
 
         <article class="topic">
-          <h3>Operators (The Math and Logic Tools)</h3>
-          <p>These are the tools you use to manipulate the data inside your "boxes".</p>
+          <h3>Input and Output Statements</h3>
+          <p>Output sends information to the user. <code>System.out.println</code> prints text and then moves to a new line, while <code>System.out.print</code> keeps the cursor on the same line. Input lets the user provide information while the program is running.</p>
           <ul class="key-points">
-            <li><strong>Arithmetic:</strong> <code>+</code> (Add), <code>-</code> (Subtract), <code>*</code> (Multiply), <code>/</code> (Divide), <code>%</code> (Modulo/Remainder - very useful for checking even/odd numbers!).</li>
-            <li><strong>Assignment:</strong> <code>=</code> (Puts a value into a box. <code>int x = 5;</code>).</li>
-            <li><strong>Logical Operators:</strong>
-              <ul>
-                <li><code>&&</code> <strong>(AND)</strong>: Both conditions must be true. (e.g., "You need a username AND a password").</li>
-                <li><code>||</code> <strong>(OR)</strong>: Only one condition needs to be true. (e.g., "You can pay with Cash OR Card").</li>
-                <li><code>!</code> <strong>(NOT)</strong>: Reverses the condition. (e.g., "If it is NOT raining...").</li>
-              </ul>
-            </li>
+            <li><strong><code>println</code></strong>: Prints and ends the line.</li>
+            <li><strong><code>print</code></strong>: Prints without starting a new line.</li>
+            <li><strong><code>Scanner</code></strong>: Reads user input from the keyboard.</li>
           </ul>
+          <span class="code-label">Example: Input and Output</span>
+          <pre class="code-block"><span class="keyword">import</span> java.util.Scanner;
+
+<span class="keyword">public class</span> <span class="type">Main</span> {
+    <span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+        Scanner input = <span class="keyword">new</span> Scanner(System.in);
+
+        System.out.print(<span class="string">"Enter your name: "</span>);
+        String name = input.nextLine();
+        System.out.println(<span class="string">"Hello, "</span> + name + <span class="string">"!"</span>);
+    }
+}</pre>
+          <p><a href="https://www.w3schools.com/java/java_user_input.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
         </article>
 
         <article class="topic">
-          <h3>Basic Control Flow: If-Else and Switch</h3>
-          <p>Programs need to make decisions. Think of <code>if-else</code> as a fork in the road, and <code>switch</code> as a vending machine menu.</p>
+          <h3>Operators and Expressions</h3>
+          <p>Operators are symbols that perform calculations or comparisons. An expression combines values and operators to create a new result, like a calculation on a calculator.</p>
           <ul class="key-points">
-            <li><strong><code>if / else if / else</code></strong>: Checks a condition. If true, do this. If false, check the next condition. If all fail, do the default <code>else</code> action.</li>
-            <li><strong><code>switch</code></strong>: Best for when you have one variable and many specific, exact values to check (like a menu selection: 1, 2, or 3). It's cleaner than writing 10 <code>else if</code> statements!</li>
+            <li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>%</code> (modulo). Modulo gives the remainder, so <code>10 % 3</code> equals <code>1</code>.</li>
+            <li><strong>Relational:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, and <code>&lt;=</code> compare values and produce <code>true</code> or <code>false</code>.</li>
+            <li><strong>Logical:</strong> <code>&amp;&amp;</code> means AND, <code>||</code> means OR, and <code>!</code> means NOT.</li>
+          </ul>
+          <span class="code-label">Example: Operators</span>
+          <pre class="code-block"><span class="keyword">int</span> a = <span class="number">10</span>;
+<span class="keyword">int</span> b = <span class="number">3</span>;
+
+System.out.println(a + b);       <span class="comment">// 13</span>
+System.out.println(a % b);       <span class="comment">// 1</span>
+System.out.println(a &gt; b);       <span class="comment">// true</span>
+System.out.println(a &gt; <span class="number">5</span> &amp;&amp; b &lt; <span class="number">5</span>); <span class="comment">// true</span>
+System.out.println(!(a == b));   <span class="comment">// true</span></pre>
+          <p><a href="https://www.w3schools.com/java/java_operators.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic">
+          <h3>Control Structures</h3>
+          <p>Control structures decide which instructions run and how often they repeat. Selection is like choosing a path at a fork, while repetition is like doing an exercise until a set is finished.</p>
+          <ul class="key-points">
+            <li><strong>Selection:</strong> <code>if</code> and <code>switch</code> choose one path based on a condition or exact value.</li>
+            <li><strong>Repetition:</strong> <code>while</code> loops while a condition is true; <code>for</code> loops commonly repeat a known number of times.</li>
+          </ul>
+          <span class="code-label">Examples: Selection and Repetition</span>
+          <pre class="code-block"><span class="keyword">int</span> score = <span class="number">75</span>;
+
+<span class="keyword">if</span> (score &gt;= <span class="number">75</span>) {
+    System.out.println(<span class="string">"Passed"</span>);
+} <span class="keyword">else</span> {
+    System.out.println(<span class="string">"Try again"</span>);
+}
+
+<span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">3</span>; i++) {
+    System.out.println(<span class="string">"Count: "</span> + i);
+}</pre>
+          <p><a href="https://www.w3schools.com/java/java_conditions.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+          <p><a href="https://www.w3schools.com/java/java_switch.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic">
+          <h3>Intro to Functions (Methods)</h3>
+          <p>A method is a named, reusable block of code. It works like a kitchen appliance: use it whenever needed without explaining how it works inside each time.</p>
+          <ul class="key-points">
+            <li>Methods can receive values called <strong>parameters</strong>.</li>
+            <li>Methods can send a result back using a <code>return</code> value.</li>
+            <li>Methods make programs shorter, clearer, and easier to maintain.</li>
+          </ul>
+          <span class="code-label">Example: Reusable Method</span>
+          <pre class="code-block"><span class="keyword">public static int</span> <span class="type">add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b) {
+    <span class="keyword">return</span> a + b;
+}
+
+<span class="keyword">public static void</span> <span class="type">main</span>(String[] args) {
+    <span class="keyword">int</span> sum = add(<span class="number">5</span>, <span class="number">3</span>);
+    System.out.println(sum);
+}</pre>
+          <p><a href="https://www.w3schools.com/java/java_methods.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic">
+          <h3>Basic Testing and Debugging</h3>
+          <p>Testing checks whether a program behaves correctly. Debugging is the process of finding and fixing why it does not. There are two common kinds of errors:</p>
+          <ul class="key-points">
+            <li><strong>Syntax errors:</strong> Mistakes in Java rules, such as missing a semicolon or closing brace. The compiler usually points to them before the program runs.</li>
+            <li><strong>Logic errors:</strong> The program runs, but produces the wrong result because the plan or condition is incorrect.</li>
+            <li><strong>Print debugging:</strong> Add temporary <code>println</code> statements to display variable values and see where the program starts behaving incorrectly. Remove or disable the debug output after fixing the problem.</li>
+          </ul>
+          <span class="code-label">Example: Print Debugging</span>
+          <pre class="code-block"><span class="keyword">int</span> total = <span class="number">10</span>;
+<span class="keyword">int</span> count = <span class="number">2</span>;
+
+System.out.println(<span class="string">"DEBUG total: "</span> + total);
+System.out.println(<span class="string">"DEBUG count: "</span> + count);
+
+<span class="keyword">double</span> average = (<span class="keyword">double</span>) total / count;
+System.out.println(<span class="string">"DEBUG average: "</span> + average);</pre>
+          <p><a href="https://www.w3schools.com/java/java_errors.asp" target="_blank" rel="noopener noreferrer">📚 Read more on W3Schools</a></p>
+        </article>
+
+        <article class="topic" id="applied-code-calculator">
+          <h3>Applied Code A: Ultimate Grade Calculator</h3>
+          <p>This calculator asks the user to enter three grades, stores each grade in a loop, and adds them together to find the average.</p>
+          <span class="code-label">Example: Grade Calculator</span>
+          <pre class="code-block"><code>import java.util.Scanner;
+
+public class GradeCalculator {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        double total = 0;
+
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.print("Enter grade " + i + ": ");
+            double grade = keyboard.nextDouble();
+            total += grade;
+        }
+
+        double average = total / 3;
+        System.out.println("Average grade: " + average);
+
+        keyboard.close();
+    }
+}</code></pre>
+        </article>
+
+        <article class="topic" id="applied-code-tamagotchi">
+          <h3>Applied Code B: Tamagotchi Simulator</h3>
+          <p>This text-based virtual pet game uses a loop to represent 10 days. Each turn lets the player feed, play with, or put the pet to sleep while the pet's stats and health change.</p>
+          <span class="code-label">Example: Tamagotchi Simulator</span>
+          <pre class="code-block"><code>import java.util.Scanner;
+
+public class TamagotchiSimulator {
+    public static void main(String[] args) {
+        Scanner keyboard = new Scanner(System.in);
+        System.out.println("=====================================");
+        System.out.println("        TAMAGOTCHI SIMULATOR         ");
+        System.out.println("=====================================");
+        System.out.println("Keep your pet alive for 10 days!");
+        System.out.print("Enter your pet's name: ");
+        String petName = keyboard.nextLine();
+        if (petName.equals("")) petName = "Pet";
+
+        int hunger = 70, happy = 70, energy = 70, health = 100, day = 1, maxDay = 10;
+
+        while (health &gt; 0 &amp;&amp; day &lt;= maxDay) {
+            System.out.println("\n=====================================");
+            System.out.println("Pet: " + petName + " | Day " + day + " of " + maxDay);
+            System.out.println("=====================================");
+            
+            // Stat bars
+            printBar("Hunger  ", hunger);
+            printBar("Happy   ", happy);
+            printBar("Energy  ", energy);
+            printBar("Health  ", health);
+
+            System.out.println("\n1. Feed\n2. Play\n3. Sleep\n4. Quit");
+            System.out.print("Choose an action (1-4): ");
+            int choice = keyboard.nextInt();
+
+            if (choice == 4) { System.out.println("You ended the game early. Goodbye!"); break; }
+            if (choice &lt; 1 || choice &gt; 4) { System.out.println("Invalid choice. Try again."); continue; }
+
+            if (choice == 1) { hunger += 35; happy += 5; energy -= 5; }
+            else if (choice == 2) { happy += 30; energy -= 20; hunger -= 5; }
+            else if (choice == 3) { energy += 45; hunger -= 15; happy -= 5; }
+
+            // Daily decay &amp; clamping
+            hunger -= 8; happy -= 6; energy -= 6;
+            hunger = Math.max(0, Math.min(100, hunger));
+            happy = Math.max(0, Math.min(100, happy));
+            energy = Math.max(0, Math.min(100, energy));
+
+            // Health logic
+            if (hunger &lt; 20 || happy &lt; 20 || energy &lt; 20) { health -= 10; System.out.println(petName + " is not doing well! Health -10."); }
+            else if (hunger &gt;= 60 &amp;&amp; happy &gt;= 60 &amp;&amp; energy &gt;= 60) { health = Math.min(100, health + 5); System.out.println(petName + " is thriving! Health +5."); }
+
+            // Random event
+            if ((int)(Math.random() * 10) == 0) { health -= 5; System.out.println("Random event: " + petName + " caught a cold! Health -5."); }
+
+            // Mood
+            if (health &lt;= 0) System.out.println(petName + " has passed away...");
+            else if (health &lt; 30) System.out.println(petName + " looks very sick...");
+            else if (hunger &gt; 70 &amp;&amp; happy &gt; 70 &amp;&amp; energy &gt; 70) System.out.println(petName + " is doing great!");
+            else System.out.println(petName + " is doing okay.");
+
+            day++;
+        }
+        System.out.println("\n=====================================\n            GAME OVER\n=====================================");
+        if (health &lt;= 0) System.out.println(petName + " did not make it...");
+        else System.out.println("Congratulations! You raised " + petName + " for " + maxDay + " days!");
+        keyboard.close();
+    }
+    
+    // Helper method to draw the UI bars
+    private static void printBar(String label, int stat) {
+        System.out.print(label + " [");
+        for (int i = 0; i &lt; 10; i++) System.out.print(i &lt; stat / 10 ? "#" : "-");
+        System.out.println("] " + stat);
+    }
+}</code></pre>
+          <h4>Developer's Commentary</h4>
+          <ul class="key-points">
+            <li><strong>The Game Loop:</strong> The <code>while</code> loop continues while the pet is alive and the day is within the 10-day limit.</li>
+            <li><strong>Drawing UI with Loops:</strong> <code>printBar</code> uses a <code>for</code> loop to display 10 characters as a visual stat bar.</li>
+            <li><strong>Clamping Values:</strong> <code>Math.max</code> and <code>Math.min</code> keep hunger, happiness, and energy between 0 and 100.</li>
+            <li><strong>Random Events:</strong> <code>Math.random()</code> creates a 1-in-10 chance that the pet catches a cold and loses 5 health.</li>
+            <li><strong>The Scanner Trick:</strong> The scanner reads the pet's name with <code>nextLine()</code> and menu choices with <code>nextInt()</code>; the pet name is given a default if the input is empty.</li>
           </ul>
         </article>
+
         <div class="lesson-actions"><button class="test-me-button" type="button">Test Me</button></div>
       </section>
 

@@ -75,9 +75,36 @@
           </div>
         </section>
 
+        <section class="settings-section" aria-labelledby="font-size-title">
+          <h2 id="font-size-title">Font Size</h2>
+          <div class="font-size-controls">
+            <button class="settings-action" id="font-size-decrease" type="button" aria-label="Decrease font size">A-</button>
+            <output id="font-size-value" aria-live="polite">16px</output>
+            <button class="settings-action" id="font-size-increase" type="button" aria-label="Increase font size">A+</button>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="accent-color-title">
+          <h2 id="accent-color-title">Accent Color</h2>
+          <div class="accent-color-options" role="group" aria-label="Choose an accent color">
+            <button class="accent-color-option" type="button" data-accent-color="violet" aria-label="Violet" aria-pressed="false">
+              <span class="accent-color-swatch" style="--accent-swatch:#6750A4"></span>
+            </button>
+            <button class="accent-color-option" type="button" data-accent-color="blue" aria-label="Blue" aria-pressed="false">
+              <span class="accent-color-swatch" style="--accent-swatch:#1976D2"></span>
+            </button>
+            <button class="accent-color-option" type="button" data-accent-color="green" aria-label="Green" aria-pressed="false">
+              <span class="accent-color-swatch" style="--accent-swatch:#2E6B3F"></span>
+            </button>
+            <button class="accent-color-option" type="button" data-accent-color="orange" aria-label="Orange" aria-pressed="false">
+              <span class="accent-color-swatch" style="--accent-swatch:#C45100"></span>
+            </button>
+          </div>
+        </section>
+
         <section class="settings-section" aria-labelledby="app-info-title">
           <h2 id="app-info-title">Software Update</h2>
-          <div class="app-info-row"><span>Current version</span><strong data-app-version>1.0</strong></div>
+          <div class="app-info-row"><span>Current version</span><strong data-app-version>1.4</strong></div>
           <div class="app-info-row"><span>Built for</span><strong>SITS Department</strong></div>
           <button class="settings-action primary" id="check-for-updates" type="button">Check for Updates</button>
         </section>
@@ -98,7 +125,10 @@
           <h2 id="share-title">App Data</h2>
           <div class="settings-actions">
             <button class="settings-action" id="share-app" type="button">Share App</button>
+            <button class="settings-action" id="backup-data" type="button">Backup Data</button>
+            <button class="settings-action" id="restore-data" type="button">Restore Data</button>
             <button class="settings-action danger" id="clear-cache" type="button">Clear Cache</button>
+            <input id="restore-data-file" type="file" accept=".json,application/json" hidden>
           </div>
         </section>
 

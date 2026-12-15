@@ -55,6 +55,18 @@ const startStudyGuideApp = () => {
   const subject = pageName.replace(/\.html$/, '');
   const isHome = pageName === 'index.html' || pageName === '';
   const sections = [...document.querySelectorAll('.subject-main .lesson-section, .main-content .lesson-section')];
+  const minFontSize = 14;
+  const maxFontSize = 22;
+  const savedFontSize = Number.parseInt(localStorage.getItem('fontSizePref') || '16', 10);
+  let fontSize = Number.isFinite(savedFontSize)
+    ? Math.min(maxFontSize, Math.max(minFontSize, savedFontSize))
+    : 16;
+  const applyFontSize = () => {
+    root.style.setProperty('--base-font-size', `${fontSize}px`);
+    const value = document.getElementById('font-size-value');
+    if (value) value.textContent = `${fontSize}px`;
+  };
+  applyFontSize();
 
   const readViewedLessons = () => {
     try {
@@ -64,6 +76,37 @@ const startStudyGuideApp = () => {
       console.warn('Ignoring invalid saved lesson progress.', error);
       return {};
     }
+  };
+
+  const readRecentlyViewed = () => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+      return Array.isArray(stored)
+        ? stored.filter(item => item && typeof item.url === 'string' && typeof item.title === 'string').slice(0, 3)
+        : [];
+    } catch (error) {
+      console.warn('Ignoring invalid recently viewed history.', error);
+      return [];
+    }
+  };
+
+  const saveRecentlyViewed = () => {
+    if (!sections.length || isHome || pageName === 'settings.html') return;
+    let sectionId = window.location.hash.slice(1);
+    try {
+      sectionId = decodeURIComponent(sectionId);
+    } catch (error) {
+      console.warn('Ignoring an invalid lesson URL fragment.', error);
+      sectionId = '';
+    }
+    const section = sectionId ? document.getElementById(sectionId) : null;
+    const title = section?.querySelector('h2')?.textContent.trim() ||
+      document.querySelector('.app-bar-title')?.textContent.trim() ||
+      document.title;
+    const url = `${pageName}${window.location.hash}`;
+    const recent = readRecentlyViewed().filter(item => item.url !== url);
+    recent.unshift({ url, title });
+    localStorage.setItem('recentlyViewed', JSON.stringify(recent.slice(0, 3)));
   };
 
   let viewedLessons = readViewedLessons();
@@ -363,12 +406,114 @@ const startStudyGuideApp = () => {
   };
   updateDashboardProgress();
 
+  const recentlyViewedList = document.getElementById('recently-viewed-list');
+  if (recentlyViewedList) {
+    const safeRecentItems = readRecentlyViewed().filter(item =>
+      /^[a-z0-9-]+\.html(?:#[a-z0-9_-]+)?$/i.test(item.url)
+    );
+    safeRecentItems.forEach(item => {
+      const listItem = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.textContent = item.title;
+      listItem.append(link);
+      recentlyViewedList.append(listItem);
+    });
+    const emptyMessage = document.getElementById('recently-viewed-empty');
+    if (emptyMessage) emptyMessage.hidden = safeRecentItems.length > 0;
+  }
+
+  const surpriseMeButton = document.getElementById('surprise-me');
+  surpriseMeButton?.addEventListener('click', async () => {
+    try {
+      const files = [...new Set(subjectCards
+        .map(card => card.getAttribute('href'))
+        .filter(href => href && href.endsWith('.html')))];
+      const lessonsByPage = await Promise.all(files.map(async file => {
+        const response = await fetch(file, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Unable to load ${file}: HTTP ${response.status}`);
+        const markup = await response.text();
+        const page = new DOMParser().parseFromString(markup, 'text/html');
+        return [...page.querySelectorAll('.lesson-nav a[href^="#"], aside.sidebar a[href^="#"]')]
+          .map(link => ({
+            file,
+            subject: file.replace(/\.html$/i, ''),
+            anchor: link.getAttribute('href').slice(1)
+          }));
+      }));
+      const allLessons = lessonsByPage.flat();
+      const savedProgress = readViewedLessons();
+      const uncompleted = allLessons.filter(lesson =>
+        !savedProgress[lesson.subject]?.[lesson.anchor]
+      );
+      if (!uncompleted.length) {
+        showToast('All lessons are complete');
+        return;
+      }
+      const selected = uncompleted[Math.floor(Math.random() * uncompleted.length)];
+      window.location.assign(`${selected.file}#${encodeURIComponent(selected.anchor)}`);
+    } catch (error) {
+      console.warn('Unable to build the uncompleted lesson list.', error);
+      showToast('Unable to load lessons');
+    }
+  });
+
   const setLessonButtonState = (button, complete) => {
     button.textContent = complete ? 'Completed' : 'Mark as Done';
     button.classList.toggle('completed', complete);
     button.setAttribute('aria-label', complete ? 'Lesson completed' : 'Mark lesson as done');
     button.setAttribute('aria-pressed', String(complete));
     button.disabled = complete;
+  };
+
+  const triggerConfetti = () => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.className = 'confetti-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.scale(scale, scale);
+    document.body.append(canvas);
+
+    const colors = ['#6750A4', '#1976D2', '#2E6B3F', '#C45100'];
+    const particles = Array.from({ length: 64 }, () => ({
+      x: width / 2,
+      y: height * 0.25,
+      vx: (Math.random() - 0.5) * 10,
+      vy: Math.random() * -7 - 2,
+      size: Math.random() * 7 + 4,
+      rotation: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    let frame = 0;
+    const animate = () => {
+      context.clearRect(0, 0, width, height);
+      particles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += 0.16;
+        particle.rotation += particle.spin;
+        context.save();
+        context.translate(particle.x, particle.y);
+        context.rotate(particle.rotation);
+        context.fillStyle = particle.color;
+        context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 0.65);
+        context.restore();
+      });
+      frame += 1;
+      if (frame < 100) window.requestAnimationFrame(animate);
+      else canvas.remove();
+    };
+    window.requestAnimationFrame(animate);
   };
 
   const refreshLessonCompletionButtons = () => {
@@ -397,14 +542,19 @@ const startStudyGuideApp = () => {
         if (!viewedLessons[subject] || typeof viewedLessons[subject] !== 'object') {
           viewedLessons[subject] = {};
         }
+        const wasComplete = Boolean(viewedLessons[subject][section.id]);
         viewedLessons[subject][section.id] = true;
         localStorage.setItem('viewedLessons', JSON.stringify(viewedLessons));
         setLessonButtonState(button, true);
         updateDashboardProgress();
         showToast('Lesson marked complete');
+        if (!wasComplete && sections.every(lesson => viewedLessons[subject]?.[lesson.id])) {
+          triggerConfetti();
+        }
       });
     });
   }
+  saveRecentlyViewed();
 
   const resetProgressButton = document.getElementById('reset-progress');
   if (resetProgressButton) {
@@ -495,12 +645,73 @@ const startStudyGuideApp = () => {
     if (!confirmed) return;
     const preserved = {
       theme: localStorage.getItem('theme'),
-      colorTheme: localStorage.getItem('colorTheme')
+      colorTheme: localStorage.getItem('colorTheme'),
+      fontSizePref: localStorage.getItem('fontSizePref'),
+      accentColorPref: localStorage.getItem('accentColorPref')
     };
     localStorage.clear();
-    if (preserved.theme !== null) localStorage.setItem('theme', preserved.theme);
-    if (preserved.colorTheme !== null) localStorage.setItem('colorTheme', preserved.colorTheme);
+    Object.entries(preserved).forEach(([key, value]) => {
+      if (value !== null) localStorage.setItem(key, value);
+    });
     window.location.reload();
+  });
+
+  const backupButton = document.getElementById('backup-data');
+  backupButton?.addEventListener('click', () => {
+    try {
+      const backup = {};
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (key !== null) backup[key] = localStorage.getItem(key);
+      }
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const downloadUrl = URL.createObjectURL(blob);
+      const downloadLink = document.createElement('a');
+      downloadLink.href = downloadUrl;
+      downloadLink.download = 'study-guide-backup.json';
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      showToast('Backup downloaded');
+    } catch (error) {
+      console.error('Unable to back up study data.', error);
+      showToast('Unable to create backup');
+    }
+  });
+
+  const restoreButton = document.getElementById('restore-data');
+  const restoreFileInput = document.getElementById('restore-data-file');
+  restoreButton?.addEventListener('click', () => restoreFileInput?.click());
+  restoreFileInput?.addEventListener('change', () => {
+    const file = restoreFileInput.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const backup = JSON.parse(String(reader.result));
+        if (!backup || typeof backup !== 'object' || Array.isArray(backup)) {
+          throw new Error('The backup must contain a JSON object.');
+        }
+        const entries = Object.entries(backup);
+        if (entries.some(([key, value]) => !key || typeof value !== 'string')) {
+          throw new Error('The backup contains an invalid storage entry.');
+        }
+        localStorage.clear();
+        entries.forEach(([key, value]) => localStorage.setItem(key, value));
+        window.location.reload();
+      } catch (error) {
+        console.error('Unable to restore study data.', error);
+        showToast('Invalid backup file');
+        restoreFileInput.value = '';
+      }
+    };
+    reader.onerror = () => {
+      console.error('Unable to read the selected backup file.', reader.error);
+      showToast('Unable to read backup file');
+      restoreFileInput.value = '';
+    };
+    reader.readAsText(file);
   });
 
   window.addEventListener('storage', event => {
@@ -580,6 +791,7 @@ const startStudyGuideApp = () => {
   window.updateColorTheme = presetName => {
     const selected = colorPresets[presetName] ? presetName : 'default';
     const preset = colorPresets[selected];
+    root.style.setProperty('--primary-color', preset.primary);
     root.style.setProperty('--primary', preset.primary);
     root.style.setProperty('--primary-container', preset.container);
     root.style.setProperty('--on-primary-container', preset.onContainer);
@@ -591,8 +803,50 @@ const startStudyGuideApp = () => {
     });
   };
   window.updateColorTheme(localStorage.getItem('colorTheme') || 'default');
+  const accentColors = {
+    violet: '#6750A4',
+    blue: '#1976D2',
+    green: '#2E6B3F',
+    orange: '#C45100'
+  };
+  const applyAccentColor = colorName => {
+    const color = accentColors[colorName];
+    if (!color) return;
+    root.style.setProperty('--primary-color', color);
+    root.style.setProperty('--primary', color);
+    document.querySelectorAll('.accent-color-option').forEach(button => {
+      const active = button.dataset.accentColor === colorName;
+      button.setAttribute('aria-pressed', String(active));
+    });
+  };
+  const savedAccentColor = localStorage.getItem('accentColorPref');
+  if (savedAccentColor) applyAccentColor(savedAccentColor);
+  document.querySelectorAll('.accent-color-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const colorName = button.dataset.accentColor;
+      localStorage.setItem('accentColorPref', colorName);
+      applyAccentColor(colorName);
+    });
+  });
   document.querySelectorAll('.color-option').forEach(button => {
-    button.addEventListener('click', () => window.updateColorTheme(button.dataset.color));
+    button.addEventListener('click', () => {
+      localStorage.removeItem('accentColorPref');
+      window.updateColorTheme(button.dataset.color);
+      document.querySelectorAll('.accent-color-option').forEach(option => {
+        option.setAttribute('aria-pressed', 'false');
+      });
+    });
+  });
+
+  document.getElementById('font-size-decrease')?.addEventListener('click', () => {
+    fontSize = Math.max(minFontSize, fontSize - 1);
+    localStorage.setItem('fontSizePref', String(fontSize));
+    applyFontSize();
+  });
+  document.getElementById('font-size-increase')?.addEventListener('click', () => {
+    fontSize = Math.min(maxFontSize, fontSize + 1);
+    localStorage.setItem('fontSizePref', String(fontSize));
+    applyFontSize();
   });
 
   const drawer = document.querySelector('.drawer');
@@ -623,6 +877,30 @@ const startStudyGuideApp = () => {
   drawerBackdrop?.addEventListener('click', closeDrawers);
   lessonBackdrop?.addEventListener('click', closeDrawers);
   document.querySelectorAll('.drawer a, .lesson-nav a').forEach(link => link.addEventListener('click', closeDrawers));
+
+  const focusModeButton = document.querySelector('.focus-mode-toggle');
+  const setFocusMode = enabled => {
+    document.body.classList.toggle('focus-mode', enabled);
+    if (focusModeButton) {
+      focusModeButton.setAttribute('aria-pressed', String(enabled));
+      focusModeButton.setAttribute('aria-label', enabled ? 'Exit Focus Mode' : 'Enter Focus Mode');
+    }
+  };
+  setFocusMode(document.body.classList.contains('focus-mode'));
+  focusModeButton?.addEventListener('click', event => {
+    event.stopPropagation();
+    setFocusMode(!document.body.classList.contains('focus-mode'));
+  });
+  document.addEventListener('click', event => {
+    if (!document.body.classList.contains('focus-mode')) return;
+    if (event.target instanceof Element && event.target.closest('.focus-mode-toggle')) return;
+    setFocusMode(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+      setFocusMode(false);
+    }
+  });
 
   const backButton = document.querySelector('.back-button');
   if (backButton && !isHome) {

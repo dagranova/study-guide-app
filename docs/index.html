@@ -43,6 +43,7 @@
     <section class="hero-section" aria-labelledby="greeting">
       <h1 class="page-heading" id="greeting">Good Morning!</h1>
       <p class="page-intro">Ready to conquer your finals? Let's make today count.</p>
+      <button class="settings-action primary surprise-me-button" id="surprise-me" type="button">Surprise Me</button>
     </section>
 
     <section class="quick-stats" aria-label="Study overview">
@@ -86,7 +87,7 @@
           <div class="subject-info"><h3>Contemporary</h3><span data-progress-label>Loading progress</span></div>
           <div class="card-progress-track" role="progressbar" aria-label="Contemporary progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="card-progress-fill"></div></div>
         </a>
-        <a class="subject-card" href="math.html" data-subject="math" data-total-lessons="3" aria-label="Math">
+        <a class="subject-card" href="math.html" data-subject="math" data-total-lessons="7" aria-label="Math">
           <div class="subject-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 6h6m-6 4h.01M12 10h.01M15 10h.01M9 14h.01M12 14h.01M15 14h.01M9 18h.01M12 18h.01M15 18h.01"/></svg></div>
           <div class="subject-info"><h3>Math</h3><span data-progress-label>Loading progress</span></div>
           <div class="card-progress-track" role="progressbar" aria-label="Math progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="card-progress-fill"></div></div>
@@ -112,6 +113,12 @@
           <div class="card-progress-track" role="progressbar" aria-label="CWTS progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="card-progress-fill"></div></div>
         </a>
       </nav>
+    </section>
+
+    <section class="recently-viewed-section" aria-labelledby="recently-viewed-title">
+      <h2 class="section-title" id="recently-viewed-title">Recently Viewed</h2>
+      <ul class="recently-viewed-list" id="recently-viewed-list"></ul>
+      <p class="recently-viewed-empty" id="recently-viewed-empty">No lessons viewed yet.</p>
     </section>
   </main>
   <dialog id="search-modal" class="app-dialog search-dialog" aria-labelledby="search-title">
