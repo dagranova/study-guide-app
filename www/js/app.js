@@ -1,4 +1,33 @@
 const startStudyGuideApp = () => {
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const interactiveTarget = event.target.closest('button, a, [role="button"]');
+    if (!interactiveTarget) return;
+    if (typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate(15);
+      } catch (error) {
+        console.debug('Haptic feedback unavailable.', error);
+      }
+    }
+  });
+
+  const bottomNav = document.querySelector('.bottom-nav');
+  if (bottomNav) {
+    let previousScrollY = window.scrollY;
+    bottomNav.classList.remove('nav-hidden');
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      const difference = currentScrollY - previousScrollY;
+      if (difference > 12 && currentScrollY > 80) {
+        bottomNav.classList.add('nav-hidden');
+      } else if (difference < -8 || currentScrollY <= 80) {
+        bottomNav.classList.remove('nav-hidden');
+      }
+      previousScrollY = Math.max(0, currentScrollY);
+    }, { passive: true });
+  }
+
   const setupSearchDelegation = () => {
     if (document.documentElement.dataset.searchDelegationReady === 'true') return;
 
@@ -123,7 +152,7 @@ const startStudyGuideApp = () => {
     toast.textContent = message;
     toast.classList.add('visible');
     window.clearTimeout(showToast.timeoutId);
-    showToast.timeoutId = window.setTimeout(() => toast.classList.remove('visible'), 2200);
+    showToast.timeoutId = window.setTimeout(() => toast.classList.remove('visible'), 2000);
   };
 
   const showDialog = ({ title, message, confirmLabel, cancelLabel, danger = false, onConfirm }) => {
