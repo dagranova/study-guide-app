@@ -15,14 +15,19 @@ const startStudyGuideApp = () => {
   const bottomNav = document.querySelector('.bottom-nav');
   if (bottomNav) {
     let previousScrollY = window.scrollY;
-    bottomNav.classList.remove('nav-hidden');
+    const showBottomNav = () => {
+      bottomNav.classList.remove('nav-hidden');
+    };
+    showBottomNav();
+    window.addEventListener('pageshow', showBottomNav);
+    window.addEventListener('popstate', showBottomNav);
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
       const difference = currentScrollY - previousScrollY;
-      if (difference > 12 && currentScrollY > 80) {
+      if (difference > 10 && currentScrollY > 80) {
         bottomNav.classList.add('nav-hidden');
-      } else if (difference < -8 || currentScrollY <= 80) {
-        bottomNav.classList.remove('nav-hidden');
+      } else if (difference < -10 || currentScrollY <= 80) {
+        showBottomNav();
       }
       previousScrollY = Math.max(0, currentScrollY);
     }, { passive: true });
