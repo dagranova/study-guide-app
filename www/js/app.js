@@ -1,4 +1,18 @@
 const startStudyGuideApp = () => {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.dashboard-main, .subject-main, .main-content').forEach(main => {
+    main.style.transform = 'translateX(0)';
+    main.style.opacity = '1';
+  });
+  document.querySelectorAll('.dashboard-main, .subject-main, .main-content').forEach(main => {
+    main.addEventListener('animationend', () => {
+      main.style.willChange = 'auto';
+    }, { once: true });
+  });
+
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     const interactiveTarget = event.target.closest('button, a, [role="button"]');
@@ -15,21 +29,59 @@ const startStudyGuideApp = () => {
   const bottomNav = document.querySelector('.bottom-nav');
   if (bottomNav) {
     let previousScrollY = window.scrollY;
+    let scrollFrame = 0;
+    let suppressScrollHandling = false;
     const showBottomNav = () => {
       bottomNav.classList.remove('nav-hidden');
+      bottomNav.style.pointerEvents = 'auto';
     };
     showBottomNav();
-    window.addEventListener('pageshow', showBottomNav);
-    window.addEventListener('popstate', showBottomNav);
+    window.addEventListener('pageshow', () => {
+      suppressScrollHandling = true;
+      window.scrollTo(0, 0);
+      showBottomNav();
+      window.requestAnimationFrame(() => { suppressScrollHandling = false; });
+    });
+    window.addEventListener('popstate', () => {
+      suppressScrollHandling = true;
+      window.scrollTo(0, 0);
+      showBottomNav();
+      window.requestAnimationFrame(() => { suppressScrollHandling = false; });
+    });
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#')) return;
+      suppressScrollHandling = true;
+      showBottomNav();
+      window.scrollTo(0, 0);
+    }, true);
     window.addEventListener('scroll', () => {
-      const currentScrollY = window.scrollY;
-      const difference = currentScrollY - previousScrollY;
-      if (difference > 10 && currentScrollY > 80) {
-        bottomNav.classList.add('nav-hidden');
-      } else if (difference < -10 || currentScrollY <= 80) {
-        showBottomNav();
-      }
-      previousScrollY = Math.max(0, currentScrollY);
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (suppressScrollHandling) {
+          previousScrollY = Math.max(0, window.scrollY);
+          return;
+        }
+        const activeElement = document.activeElement;
+        if (activeElement?.matches('input, textarea, [contenteditable="true"]') ||
+            window.visualViewport?.height < window.innerHeight * 0.75) {
+          showBottomNav();
+          previousScrollY = Math.max(0, window.scrollY);
+          return;
+        }
+        const currentScrollY = window.scrollY;
+        const difference = currentScrollY - previousScrollY;
+        if (difference > 10 && currentScrollY > 80) {
+          bottomNav.classList.add('nav-hidden');
+          bottomNav.style.pointerEvents = 'none';
+        } else if (difference < -10 || currentScrollY <= 80) {
+          showBottomNav();
+        }
+        previousScrollY = Math.max(0, currentScrollY);
+      });
     }, { passive: true });
   }
 
@@ -228,6 +280,25 @@ const startStudyGuideApp = () => {
   };
 
   const otaBaseUrl = 'https://raw.githubusercontent.com/dagranova/study-guide-app/main/www';
+  const updateAppVersionDisplay = async () => {
+    const versionElements = [...document.querySelectorAll('[data-app-version]')];
+    if (!versionElements.length) return;
+    const installedVersion = localStorage.getItem('appVersion');
+    if (installedVersion) {
+      versionElements.forEach(element => { element.textContent = installedVersion; });
+      return;
+    }
+    try {
+      const response = await fetch(`version.json?ts=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) return;
+      const manifest = await response.json();
+      if (!parseVersion(manifest.version)) return;
+      versionElements.forEach(element => { element.textContent = manifest.version; });
+    } catch (error) {
+      console.warn('Unable to read the bundled app version.', error);
+    }
+  };
+  updateAppVersionDisplay();
   const otaFiles = [
     'index.html',
     'math.html',
@@ -250,7 +321,7 @@ const startStudyGuideApp = () => {
       }
       if (!connected) return;
 
-      const versionResponse = await fetch(`${otaBaseUrl}/version.json`, { cache: 'no-store' });
+      const versionResponse = await fetch(`${otaBaseUrl}/version.json?ts=${Date.now()}`, { cache: 'no-store' });
       if (!versionResponse.ok) throw new Error(`Version check failed: HTTP ${versionResponse.status}`);
       const manifest = await versionResponse.json();
       if (!parseVersion(manifest.version)) throw new Error('The update manifest contains an invalid version.');
@@ -265,7 +336,7 @@ const startStudyGuideApp = () => {
       if (!filesystem || typeof filesystem.writeFile !== 'function') return;
 
       const files = await Promise.all(otaFiles.map(async path => {
-        const response = await fetch(`${otaBaseUrl}/${path}`, { cache: 'no-store' });
+        const response = await fetch(`${otaBaseUrl}/${path}?ts=${Date.now()}`, { cache: 'no-store' });
         if (!response.ok) throw new Error(`Update download failed for ${path}: HTTP ${response.status}`);
         return { path, data: await response.text() };
       }));
@@ -915,6 +986,9 @@ const startStudyGuideApp = () => {
   const focusModeButton = document.querySelector('.focus-mode-toggle');
   const setFocusMode = enabled => {
     document.body.classList.toggle('focus-mode', enabled);
+    if (!enabled) {
+      document.querySelector('.bottom-nav')?.classList.remove('nav-hidden');
+    }
     if (focusModeButton) {
       focusModeButton.setAttribute('aria-pressed', String(enabled));
       focusModeButton.setAttribute('aria-label', enabled ? 'Exit Focus Mode' : 'Enter Focus Mode');

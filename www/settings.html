@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('theme') || 'system';
+        var theme = mode === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.backgroundColor = theme === 'dark' ? '#1C1B1F' : '#FFFBFE';
+      } catch (_) {}
+    }());
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=1.8">
   <title>Settings | Study Guide</title>
-  <script src="js/search-index.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/search-index.js?v=1.8" defer></script>
+  <script src="js/app.js?v=1.8" defer></script>
 </head>
 <body>
   <header class="top-app-bar">
@@ -99,7 +112,7 @@
 
         <section class="settings-section" aria-labelledby="app-info-title">
           <h2 id="app-info-title">Software Update</h2>
-          <div class="app-info-row"><span>Current version</span><strong data-app-version>1.4</strong></div>
+          <div class="app-info-row"><span>Current version</span><strong data-app-version>Loading...</strong></div>
           <div class="app-info-row"><span>Built for</span><strong>SITS Department</strong></div>
           <button class="settings-action primary" id="check-for-updates" type="button">Check for Updates</button>
         </section>
